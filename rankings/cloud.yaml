@@ -5086,6 +5086,39 @@
 #   github.com/ollama/ollama/releases/tag/v0.40.19 -- 2026-11-28;
 #   free-llm.com/guides/free-llm-apis-november-2026-what-changed and
 #   thursdai.news/releases/2026-11 -- 2026-11-28.
+# NOTE 2026-11-29: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (las not on PATH -> ~/.local/bin; LAS channel not armed), AC
+#   POWER (100%, charged), probes in parallel under caffeinate -s -i.
+#   OpenRouter /auth/key free_model_daily_requests 0/50 at start (6 used by
+#   this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s -- 4th day
+#   without timeout; slot-0 swap proposed 11-25 still pending user.
+#   gemini-4-hydrogen (probe day 17): 503 at 4s, then 200 at 4s -- mixed
+#   again; promotion still pending user + needs clean days.
+#   kimi-k3.1-pro (probe day 12): HTTP 000 at 90s (curl timeout), then 200
+#   at 66s -- slowest yet, harness-only, never slotted.
+#   200 OK <=4s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, mistral-large-4-1t-a52b (2s, recovered from 11-28
+#   timeout); Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash-lite, 3.5-flash; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free, particle-1:free. 429
+#   (quota, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 11-28: NIM 30, Groq 11, Gemini 65, OR :free 10 IDENTICAL.
+#   OR full: -moonshotai/kimi-k2 (paid, never referenced; it flaps in and
+#   out). typesafe/jev-router still router-priced (-1).
+#   Local: Ollama v0.40.20-rc0 (2026-11-28, only a llama-server bump) -- no
+#   new model; installed 0.40.13 (upgrade is the user's call). Router :9002
+#   /v1/systemone (jev-example) 200 in 11s via qwen3.5:4b (department
+#   technical 0.96).
+#   Web: no new free provider, no new open-weight release beyond the noted
+#   watch items (Kimi K3.1 Pro, LongCat-2.5, Muse Spark Open, Mellum2).
+#   Gemini 2.5 -> 3.x redirect on 2026-12-01: no gemini-2.5 id referenced.
+#   Snapshots in /tmp/scout-1129/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-11-29;
+#   github.com/ollama/ollama/releases/tag/v0.40.20-rc0 -- 2026-11-29;
+#   free-llm.com/guides/free-llm-apis-november-2026-what-changed and
+#   thursdai.news/releases/2026-11 -- 2026-11-29.
 categories:
 
   reasoning:
