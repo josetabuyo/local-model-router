@@ -5119,6 +5119,39 @@
 #   github.com/ollama/ollama/releases/tag/v0.40.20-rc0 -- 2026-11-29;
 #   free-llm.com/guides/free-llm-apis-november-2026-what-changed and
 #   thursdai.news/releases/2026-11 -- 2026-11-29.
+# NOTE 2026-11-30: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed), AC POWER (100%, charged), probes in
+#   parallel under caffeinate -s -i. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (6 used by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 30s -- slower than
+#   11-29 (2s) but no timeout, 5th day without one; slot-0 swap proposed 11-25
+#   still pending user.
+#   gemini-4-hydrogen (probe day 18): 503 at 1s, retry 503 at 2s -- capacity
+#   errors again; promotion still pending user + needs clean days.
+#   kimi-k3.1-pro (probe day 13): 200 at 35s -- harness-only, never slotted.
+#   gemini-3.5-flash 200 at 25s; mistral-large-4 200 at 10s.
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free, particle-1:free. 429
+#   (quota, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 11-29: NIM 30, Groq 11, Gemini 65, OR :free 10 IDENTICAL.
+#   OR full: -nvidia/nemotron-3.5-content-safety (paid classifier, never
+#   referenced). typesafe/jev-router still router-priced (-1).
+#   Local: Ollama latest still v0.40.20-rc0 / v0.40.19 stable -- nothing new
+#   since 11-29; installed 0.40.13 (upgrade is the user's call). Router :9002
+#   /v1/systemone (jev-example) 200 in 7s via qwen3.5:4b (department
+#   technical 0.96).
+#   Web: no new free provider, no new open-weight release beyond the noted
+#   watch items (Kimi K3.1 Pro, Ripple-65B, Mellum2, Muse Spark Open).
+#   Gemini 2.5 -> 3.x redirect tomorrow (2026-12-01): no gemini-2.5 id
+#   referenced. Snapshots in /tmp/scout-1130/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-11-30;
+#   api.github.com/repos/ollama/ollama/releases -- 2026-11-30;
+#   thursdai.news/releases/2026-11 and
+#   sebastianraschka.com/blog/2026/notable-open-weight-models-this-week.html
+#   -- 2026-11-30.
 categories:
 
   reasoning:
