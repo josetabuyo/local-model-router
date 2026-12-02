@@ -5152,6 +5152,52 @@
 #   thursdai.news/releases/2026-11 and
 #   sebastianraschka.com/blog/2026/notable-open-weight-models-this-week.html
 #   -- 2026-11-30.
+# NOTE 2026-12-02: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed), AC POWER (80%, not charging), probes
+#   in parallel under caffeinate -s -i. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (6 used by this audit).
+#   No 2026-12-01 note: that cron run died with "API Error: Can't reach the
+#   API server (ENOTFOUND)" at 02:52 (DNS/network), nothing was written.
+#   OR particle-ai/particle-1:free: 404 "This model is unavailable for free.
+#   The paid version is available" + gone from the :free catalog -> free
+#   variant EOL. Harness probe list only, never slotted / never in
+#   FREE_MODELS: nothing to remove in code.
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s -- 6th day
+#   without a timeout; slot-0 swap proposed 11-25 still pending user.
+#   gemini-4-hydrogen (probe day 19): 503 at 2s, retry 503 at 2s -- still
+#   capacity errors; promotion still pending user + needs clean days.
+#   kimi-k3.1-pro (probe day 14): HTTP 000 at 90s (timeout), retry 200 at 2s
+#   -- harness-only, never slotted; flaky but alive.
+#   mistral-large-4 200 at 47s (slow); gemini-3.5-flash 200 at 6s.
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free. 429 (quota, kept):
+#   gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 11-30: NIM 30, Groq 11, Gemini 65 IDENTICAL. OR :free 10:
+#   -particle-1:free, +scaledown/toolcall:free (constrained-decoding model
+#   that only emits tool calls, never text -- not a chat model, does not fit
+#   any category; not added).
+#   OR full (paid, informational): +stepfun/step-5 (final release of
+#   step-5-preview, 600B/27B-active MoE; NIM still only serves -preview),
+#   +amazon/ergo-1.0 (1.1T/55B-active open-weight agentic MoE, paid),
+#   +inclusionai/ling-3.2-air (paid; ling-3.2-flash gone), +~google/gemini-
+#   {carbon,hydrogen,neon}-latest and ~moonshotai/kimi-pro-latest aliases;
+#   gemini-2.5-flash/pro removed (Gemini 2.5 -> 3.x redirect 12-01; no 2.5 id
+#   referenced). typesafe/jev-router still router-priced (-1).
+#   Watch: stepfun/step-5 and amazon/ergo-1.0 appearing on NIM free.
+#   Local: Ollama v0.40.20-rc1 (pre-release 11-28) / v0.40.19 stable --
+#   no new stable; installed 0.40.13 (upgrade is the user's call). Router
+#   :9002 /v1/systemone (jev-example) 200 in 8s via qwen3.5:4b (department
+#   technical 0.96).
+#   Web: no new free provider; no December open-weight release found beyond
+#   the catalog adds above.
+#   Snapshots in /tmp/scout-1202/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-02;
+#   openrouter.ai/api/v1/models model descriptions -- 2026-12-02;
+#   api.github.com/repos/ollama/ollama/releases -- 2026-12-02;
+#   artificialanalysis.ai/models/step-5 -- 2026-12-02.
 categories:
 
   reasoning:
