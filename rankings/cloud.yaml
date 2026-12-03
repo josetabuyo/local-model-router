@@ -5198,6 +5198,57 @@
 #   openrouter.ai/api/v1/models model descriptions -- 2026-12-02;
 #   api.github.com/repos/ollama/ollama/releases -- 2026-12-02;
 #   artificialanalysis.ai/models/step-5 -- 2026-12-02.
+# NOTE 2026-12-03: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed), AC POWER (100%, charged), probes in
+#   parallel under caffeinate -s -i. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (8 used by this audit).
+#   NEW ON NIM FREE: thinkingmachines/inkling-2-small -- 200 "391" at 1s,
+#   2/2 probes. Artificial Analysis Intelligence Index 31 vs slot-0
+#   minimax-m3.1-flash 29 (the OR :free variant was harness-only 403 on
+#   11-11 and EOL 11-19; this is the first plain-API free access). Not on
+#   LMArena yet (not found). Harness-only from today; SLOT-0 CANDIDATE for
+#   reasoning/instruction once it shows clean days on NIM (same bar as
+#   minimax: ~7 days) -- promotion is the user's call, not pinned.
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 6s -- 7th day
+#   without a timeout; slot-0 swap proposed 11-25 still pending user.
+#   gemini-4-hydrogen (probe day 20): 200 "391" at 2s -- first clean day
+#   after 503x2 on 11-30 and 12-02; promotion still pending user.
+#   gemini-3.5-flash: 503 at 82s, retry 503 at 2s -- capacity, kept.
+#   kimi-k3.1-pro (probe day 15): 200 at 4s -- harness-only, never slotted.
+#   mistral-large-4 200 at 11s.
+#   200 OK <=4s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free. 429 (quota, kept):
+#   gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 12-02: NIM 30 -> 31 (+inkling-2-small); Groq 11 IDENTICAL;
+#   Gemini 65 -> 67 (+gemini-4-live, +gemini-4-live-translate: realtime
+#   audio models, not chat -- not added). OR :free 10 -> 12:
+#   +particle-ai/particle-1:free back (200 "391" at 7s; EOL 404 yesterday
+#   -- flapping, not re-added), recursive/flint-v1.0:free -> flint-v1.1:free
+#   (200 "391" at 6s; 39.8B/2.5B-active coding-agent MoE; still only vendor
+#   scores, no AA/LMArena -- watch, not added), +~recursive/flint-latest:free
+#   alias.
+#   OR full (paid, informational): +z-ai/glm-5.4 ($1.4/M; Z.ai flagship
+#   launched 11-23, Loop Transformer, weights "after safety hardening", no
+#   date), +z-ai/glm-5.3-flash:tee, +deepseek/deepseek-v4.1-flash-1017:tee
+#   (+~deepseek-flash-latest:tee, ~glm-flash-latest:tee aliases);
+#   -stepfun/step-5-preview (paid; final step-5 stays; NIM still serves
+#   -preview free, 200 today), -moonshotai/kimi-k2-0905, -openai *:batch
+#   variants. None referenced. typesafe/jev-router still router-priced (-1).
+#   Watch: glm-5.4 on NIM free / open weights.
+#   Local: Ollama latest still v0.40.20-rc1 / v0.40.19 stable -- nothing
+#   new since 11-28. Router :9002 /v1/systemone (jev-example) 200 in 7s via
+#   qwen3.5:4b.
+#   Web: no new free provider; GLM-5.4 is the only notable release (closed
+#   weights for now). Snapshots in /tmp/scout-1203/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-03;
+#   artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-
+#   highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it
+#   (AA 31, 2026-11-05) -- checked 2026-12-03; venturebeat.com/ai/z-ais-glm-5-
+#   4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice
+#   -- 2026-12-03; api.github.com/repos/ollama/ollama/releases -- 2026-12-03.
 categories:
 
   reasoning:
