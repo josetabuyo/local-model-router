@@ -5249,6 +5249,49 @@
 #   (AA 31, 2026-11-05) -- checked 2026-12-03; venturebeat.com/ai/z-ais-glm-5-
 #   4-aims-to-match-models-up-to-four-times-its-size-by-running-28-layers-twice
 #   -- 2026-12-03; api.github.com/repos/ollama/ollama/releases -- 2026-12-03.
+# NOTE 2026-12-04: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed), AC POWER (100%, charged), probes in
+#   parallel under caffeinate -s -i. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (5 used by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s -- 8th day
+#   without a timeout; slot-0 swap proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, slot-0 candidate, clean day
+#   2/~7): 200 "391" at 2s. Promotion is the user's call, not pinned.
+#   gemini-4-hydrogen (probe day 21): 503 "high demand" at 2s, retry 503 at
+#   1s -- capacity again after yesterday's clean day; promotion pending user.
+#   gemini-3.5-flash: 503 at 2s, retry 200 at 39s -- capacity, kept.
+#   kimi-k3.1-pro (probe day 16): 503 "Overloaded ... queue max_wait_ms
+#   limit reached" at 16s, retry same -- NIM queue overload, not EOL;
+#   harness-only, never slotted.
+#   mistral-large-4 200 at 27s (slow).
+#   200 OK <=4s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free. 429 (quota, kept):
+#   gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 12-03: NIM 31, Groq 11, Gemini 67, OR :free 12 IDENTICAL.
+#   OR full (paid, informational): +minimax/minimax-m4 ($0.8/$3.1 per M,
+#   1M ctx; OR description: "flagship open-weight multimodal reasoning
+#   model", 2.74T total / 66B active -- vendor text only, no AA/LMArena
+#   entry found yet); -tngtech/deepseek-r1t2-chimera, -upstage/solar-mini4
+#   (both only mentioned in old notes, never referenced in code).
+#   typesafe/jev-router still router-priced (-1).
+#   Watch: minimax-m4 on NIM free (its predecessor m3.1-flash is our slot 0).
+#   Local: Ollama v0.40.20 is now STABLE (Medgemma 2, Molmo 3 4B/8B
+#   Apple-silicon-only VLM, MLX + llama.cpp bump, Inkling spec-decoding
+#   speedup on Apple silicon) and v0.40.21-rc0 (pre, 12-04) adds
+#   Qwen4-35B-A3B -- 35B MoE, ~20 GB at Q4, does NOT fit 16 GB; no
+#   independent benchmarks found yet. Installed still 0.40.13 (upgrade is
+#   the user's call). Router :9002 /v1/systemone (jev-example) 200 in 9s via
+#   qwen3.5:4b (department technical 0.96).
+#   Web: no new free provider found (newest directories date to Nov 2026).
+#   Snapshots in /tmp/scout-1204/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-04;
+#   openrouter.ai/api/v1/models (minimax/minimax-m4 description) --
+#   2026-12-04; api.github.com/repos/ollama/ollama/releases (v0.40.20,
+#   v0.40.21-rc0) -- 2026-12-04; pricepertoken.com/free-ai-api -- checked
+#   2026-12-04.
 categories:
 
   reasoning:
