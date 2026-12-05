@@ -5292,6 +5292,52 @@
 #   2026-12-04; api.github.com/repos/ollama/ollama/releases (v0.40.20,
 #   v0.40.21-rc0) -- 2026-12-04; pricepertoken.com/free-ai-api -- checked
 #   2026-12-04.
+# NOTE 2026-12-05: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed), AC POWER (100%, charged), probes in
+#   parallel under caffeinate -s -i. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (5 used by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 9s -- 9th day
+#   without a timeout; slot-0 swap proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, slot-0 candidate, clean day
+#   3/~7): 200 "391" at 3s. Promotion is the user's call, not pinned.
+#   gemini-4-hydrogen (probe day 22): HTTP 000 at 90s (= --max-time on AC,
+#   real timeout, not a sleep artifact), retry 503 at 5s -- capacity again;
+#   promotion pending user.
+#   kimi-k3.1-pro (probe day 17): 503 at 16s, retry 200 "391" at 18s --
+#   NIM queue overload, harness-only, never slotted.
+#   mistral-large-4 200 at 35s (slow).
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, ernie-5.5-flash-preview:free. 429 (quota, kept):
+#   gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 12-04: NIM 31, Groq 11, Gemini 67, OR :free 12 IDENTICAL.
+#   OR full (informational): +stealth/tinsel-alpha (price 0, no :free
+#   suffix, created 12-03, 1M ctx; vendor text: "small model for
+#   high-volume coding and tool-use"; stealth = anonymous vendor, prompts
+#   typically logged, no AA/LMArena entry) -- not added, watch only;
+#   +qwen/qwen4-35b-a3b paid ($0.06/$0.36 per M) -- no Artificial Analysis
+#   entry yet (AA only lists Qwen3.6-35B-A3B, index 32); +anthropic
+#   claude-mythos-5/5.1/5.2, openai/gpt-5.6-cyber (paid, verified-access
+#   cyber models, irrelevant); tngtech/deepseek-r1t2-chimera back;
+#   -anthracite magnum-v4-72b, -mancer/weaver, -undi95/remm-slerp (never
+#   referenced). typesafe/jev-router still router-priced (-1).
+#   Watch: Qwen4-35B-A3B on NIM/OR free + independent scores.
+#   Local: Ollama v0.40.21 now STABLE (12-04; Qwen4-35B-A3B, ~20 GB Q4,
+#   does NOT fit 16 GB; llama.cpp b12973). Installed still 0.40.13
+#   (upgrade is the user's call). Router :9002 /v1/systemone (jev-example)
+#   200 in 9s via qwen3.5:4b (department technical 0.96).
+#   Web: no new free provider beyond the Nov list already reviewed
+#   (FreeInference etc.); Gemini 2.5 IDs redirected 12-01 per
+#   free-llm.com -- no gemini-2.5 references in code, no impact.
+#   Snapshots in /tmp/scout-1205/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-05;
+#   openrouter.ai/api/v1/models -- 2026-12-05; artificialanalysis.ai
+#   (search for Qwen4-35B-A3B, none) -- 2026-12-05;
+#   api.github.com/repos/ollama/ollama/releases (v0.40.21) -- 2026-12-05;
+#   free-llm.com/guides/free-llm-apis-november-2026-what-changed --
+#   checked 2026-12-05.
 categories:
 
   reasoning:
