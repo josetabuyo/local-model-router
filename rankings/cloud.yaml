@@ -5338,6 +5338,53 @@
 #   api.github.com/repos/ollama/ollama/releases (v0.40.21) -- 2026-12-05;
 #   free-llm.com/guides/free-llm-apis-november-2026-what-changed --
 #   checked 2026-12-05.
+# NOTE 2026-12-06: Daily audit -- checked, NO ranking/cascade changes.
+#   Manual run (LAS channel not armed, mailbox empty), AC POWER (100%,
+#   charged), probes in parallel under caffeinate -s -i. OpenRouter
+#   /auth/key free_model_daily_requests 0/50 at start (5 used by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s -- 10th day
+#   without a timeout; slot-0 swap proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, slot-0 candidate, clean day
+#   4/~7): 200 "391" at 7s. Promotion is the user's call, not pinned.
+#   gemini-4-hydrogen (probe day 23): 200 "391" at 10s first try (no 503
+#   today); promotion pending user.
+#   kimi-k3.1-pro (probe day 18): 200 "391" at 24s -- harness-only.
+#   mistral-large-4-1t-a52b 200 at 2s (fast today, vs 35s 12-05).
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.1-flash-lite, 3.5-flash, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free. 429 (quota/upstream, kept): gemma-4-31b-it:free,
+#   gemma-4-26b-a4b-it:free, ernie-5.5-flash-preview:free (200 on 12-05).
+#   Catalogs: NIM 32 (12-05: 31), Groq 11, Gemini 67, OR :free 12 (same 12
+#   ids as 12-05). NIM ids never referenced in this file (no 12-05 id
+#   snapshot survived in /tmp, so which one is the +1 is not certain):
+#   * nvidia/nemotron-3.5-lightning-30b-a3b -- 200 "391" at 3s. AA
+#     Intelligence Index 24 (AA launch article 2026-08-11) BUT AA model
+#     release page shows 6 -- discrepancy noted, not resolved. Either way
+#     below slot 0 (minimax AA 29) in every category; OR :free variant was
+#     removed 09-10 for hangs. Not added, watch only.
+#   * perplexity-ai/pplx-decider-v1.3 -- decision model (27B, 262K ctx,
+#     released 2026-11-09 per apxml.com; Inworld Decisions API serves it).
+#     Listed in /v1/models but chat AND /v1/systemone both 404 "Function
+#     ... Not found for account" -- not callable with our free key. NGC
+#     only has a v1.2 NIM container. If it becomes callable it is a free
+#     cloud decision tier for /v1/systemone (cascade change -> user's call).
+#   Local: Ollama v0.40.22-rc0 (12-05; Inkling 2 Mini Metal speedup, MLX
+#   inactive-cache persistence, Qwen4 reasoning levels); latest stable still
+#   0.40.21. Installed 0.40.13 (upgrade is the user's call). Router :9002
+#   /v1/systemone (jev-example) 200 via qwen3.5:4b (department technical
+#   0.96).
+#   Web: no confirmed new open-weight release or new free provider this
+#   week (roundups only, unverifiable).
+#   Snapshots in /tmp/scout-1206/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-06;
+#   artificialanalysis.ai/articles/nemotron-3-5-lightning-launch and
+#   artificialanalysis.ai/models/releases/nemotron-3-5-lightning --
+#   checked 2026-12-06; apxml.com/models/pplx-decider-v1-3,
+#   inworld.ai/models/perplexity-pplx-decider-v1-3,
+#   catalog.ngc.nvidia.com (pplx-decider-v1.2) -- checked 2026-12-06;
+#   api.github.com/repos/ollama/ollama/releases (v0.40.22-rc0) -- 2026-12-06.
 categories:
 
   reasoning:
