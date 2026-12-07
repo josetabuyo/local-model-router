@@ -5385,6 +5385,57 @@
 #   inworld.ai/models/perplexity-pplx-decider-v1-3,
 #   catalog.ngc.nvidia.com (pplx-decider-v1.2) -- checked 2026-12-06;
 #   api.github.com/repos/ollama/ollama/releases (v0.40.22-rc0) -- 2026-12-06.
+# NOTE 2026-12-07: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged), LAS channel not armed, mailbox empty;
+#   one probe per model, in parallel under caffeinate -s -i. OpenRouter
+#   /auth/key free_model_daily_requests 0/50 at start (5 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" but 25s (2s on
+#   12-06) -- 11th day without a timeout; swap proposed 11-25 still pending
+#   user.
+#   thinkingmachines/inkling-2-small (NIM free, slot-0 candidate, clean day
+#   5/~7): 200 "391" at 2s. Promotion is the user's call, not pinned.
+#   gemini-4-hydrogen (probe day 24): 200 "391" at 3s, 2nd clean day in a
+#   row; promotion pending user.
+#   kimi-k3.1-pro (probe day 19): 200 "391" at 20s -- harness-only.
+#   mistral-large-4-1t-a52b 200 at 6s; gemini-3.5-flash 200 at 14s.
+#   200 OK <=2s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, nemotron-3.5-lightning-30b-a3b (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.1-flash-lite,
+#   3.5-flash-lite; OR nemotron-3.5-super-vl:free, nano-omni:free.
+#   429 (upstream/quota, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   EOL: OR baidu/ernie-5.5-flash-preview:free -- 404 "This model is
+#   unavailable for free"; only the paid id remains ($0.28/M input). Watch
+#   item only, never in FREE_MODELS or the cascade; dropped from the probes.
+#   Catalogs vs 12-06: NIM 32, Groq 11, Gemini 67 identical; OR :free 12 ->
+#   11 (the ernie id above), OR full 464 otherwise identical.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 chat still 404 for
+#   our key (/v1/systemone not re-probed today). No free Jev on OR. Ollama
+#   decision search: no family not already mentioned in this file. Router
+#   :9002 /v1/systemone (jev-example) 200 in 12s via qwen3.5:4b (department
+#   technical 0.96).
+#   Local: Ollama releases unchanged (0.40.21 stable, 0.40.22-rc0);
+#   installed 0.40.13 (upgrade is the user's call).
+#   * NEW WATCH openbmb/MiniCPM5-15B-A2.5B (Apache 2.0, MoE, AA release date
+#     2026-12-03): AA Intelligence Index v5.0.2 11. AA shows no index for
+#     qwen3.5:4b, so no evidence either way that it beats our resident model.
+#     Official Q4_K_M GGUF is 9.1 GB: loads on 16 GB in principle, but is far
+#     over the one-resident-model budget (~3 GB, 11-04). Needs llama.cpp >=
+#     b12847, i.e. Ollama >= 0.40.20 (b12910); ours ships b11963. Not pulled,
+#     not benchmarked.
+#   * flint-1.1 in the Ollama library (39.8B MoE): 24 GB, no fit.
+#   Web: Amazon Ergo (1.1T, open weights; on watch since 12-02) and
+#   Qwen4-35B-A3B (12-05) confirmed in press; neither is on NIM/Groq free nor
+#   fits locally. No new free provider found (roundups only).
+#   Snapshots in /tmp/scout-1207/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-07;
+#   artificialanalysis.ai/models/minicpm5-15b-a2-5b and /models/qwen3-5-4b,
+#   huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF (file sizes; the b12847
+#   minimum is from a search summary of this repo), ollama LLAMA_CPP_VERSION
+#   at tags v0.40.13 and v0.40.20, ollama.com/library/flint-1.1,
+#   techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-
+#   ergo-to-protect-enterprise-exhaust/ -- checked 2026-12-07;
+#   api.github.com/repos/ollama/ollama/releases -- 2026-12-07.
 categories:
 
   reasoning:
