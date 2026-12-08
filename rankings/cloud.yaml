@@ -5436,6 +5436,52 @@
 #   techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-
 #   ergo-to-protect-enterprise-exhaust/ -- checked 2026-12-07;
 #   api.github.com/repos/ollama/ollama/releases -- 2026-12-07.
+# NOTE 2026-12-08: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%), LAS channel not armed, mailbox empty; probes in
+#   parallel under caffeinate -s -i, one per model plus one retry for each
+#   503. OpenRouter /auth/key free_model_daily_requests 0/50 at start (4 sent
+#   by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 5s -- 12th day
+#   without a timeout; swap proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, slot-0 candidate, clean day
+#   6/~7): 200 "391" at 12s (2s on 12-07). Promotion is the user's call.
+#   gemini-4-hydrogen (probe day 25): 503 "high demand" x2, ends a 2-day
+#   clean streak; promotion pending user.
+#   gemini-3.1-flash-lite: 503 "high demand" x2 (200 on 12-07) -- capacity,
+#   not EOL, still in the catalog; kept.
+#   kimi-k3.1-pro (probe day 20): 503 "Overloaded" (queue max_wait_ms), then
+#   200 "391" at 19s -- harness-only.
+#   mistral-large-4-1t-a52b 200 at 22s (6s on 12-07).
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, nemotron-3.5-lightning-30b-a3b (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.5-flash,
+#   3.5-flash-lite; OR nemotron-3.5-super-vl:free, nano-omni:free.
+#   429 (upstream/quota, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 12-07: NIM 32, Groq 11, Gemini 67, OR :free 11 identical.
+#   OR full 464 -> 469, all paid: +5 ":tee" variants (gemma-4-26b-a4b-it,
+#   qwen4-35b-a3b, inkling-2-mini, glm-5.1, glm-5.2), +inclusionai/
+#   ling-3.2-flash, -amazon/nova-premier-v1. None referenced by us.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 chat still 404 for
+#   our key (/v1/systemone not re-probed). No free Jev on OR. Ollama decision
+#   search: no family not already mentioned in this file. Router :9002
+#   /v1/systemone (jev-example) 200 in 9s via qwen3.5:4b (department
+#   technical 0.96).
+#   Local: Ollama releases unchanged (0.40.21 stable, 0.40.22-rc0);
+#   installed 0.40.13 (upgrade is the user's call). Library entries not noted
+#   here before: molmo3 (Ai2 vision-language, 4b 4.5 GB / 8b 7.4 GB, came
+#   with 0.40.20), medgemma2 (health, e4b 6.6 GB+), phonon (Gradium TTS,
+#   ~0.1 GB). None targets one of our text categories; not pulled, not
+#   benchmarked.
+#   Web: the searches surfaced only Ergo and Qwen4-35B-A3B (both already
+#   noted) and no newly launched free provider (roundups only). LMArena/AA
+#   not re-checked today: no new candidate needed a score.
+#   Snapshots in /tmp/scout-1208/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-08;
+#   ollama.com/library/{molmo3,medgemma2,phonon}, ollama.com/search,
+#   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-08;
+#   techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-
+#   ergo-to-protect-enterprise-exhaust/ (search summary) -- 2026-12-08.
 categories:
 
   reasoning:
