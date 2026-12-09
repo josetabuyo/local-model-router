@@ -5482,6 +5482,63 @@
 #   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-08;
 #   techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-
 #   ergo-to-protect-enterprise-exhaust/ (search summary) -- 2026-12-08.
+# NOTE 2026-12-09: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged), LAS channel not armed (1 mailbox msg:
+#   Monkey's NeDO cloth-solver link -> plans/ref-nedo-cloth-solver.md, not an
+#   LLM); probes in parallel under caffeinate -s -i, one per model, one retry
+#   for the timeout. OpenRouter /auth/key free_model_daily_requests 0/50 at
+#   start (5 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" but 58s (5s on
+#   12-08) -- 13th day without a timeout, slow again; swap proposed 11-25
+#   still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, AA 31 > slot 0 29): 200 "391"
+#   at 8s -- clean day 7/7, the observation window set on 12-03 is complete.
+#   Ready for promotion to slot 0; that is the user's call, not pinned.
+#   gemini-4-hydrogen (probe day 26): 200 "391" at 6s (503x2 on 12-08);
+#   promotion pending user. gemini-3.1-flash-lite 200 at 3s (recovered).
+#   NIM mistralai/mistral-large-4-1t-a52b: TIMEOUT 90s (HTTP 000, wall time
+#   = --max-time, Mac on AC, so a real hang, not sleep), retry 200 "391" at
+#   45s. Watch only, not in the cascade; first hang noted.
+#   kimi-k3.1-pro (probe day 21): 200 "391" at 17s -- harness-only.
+#   200 OK <=6s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, nemotron-3.5-lightning-30b-a3b (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.5-flash,
+#   3.5-flash-lite; OR nemotron-3.5-super-vl:free, nano-omni:free.
+#   429 (upstream/quota, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free.
+#   Catalogs vs 12-08: NIM 32, Groq 11 identical. Gemini 67 -> 68
+#   (+gemini-nano-banana-3, image model, not a text category).
+#   OR :free 11 -> 12:
+#   * NEW WATCH meta/muse-ember-1.1:free (price 0, 1M ctx, closed weights;
+#     vendor text: "lightweight execution model ... successor to Muse Ember,
+#     suited for high-volume coding and agent work"). Probe 200 "391" at 2s.
+#     No AA/LMArena entry for 1.1 found yet. Its predecessor Muse Ember (max)
+#     is AA Intelligence Index 36 and AA Coding Agent Index 46 (in Meta's
+#     own Muse Code agent) per AA 11-09 -- above slot 0 minimax (29) and
+#     inkling-2-small (31), but that score is for 1.0, not for this id.
+#     OR :free = 50 req/day per key and a fresh free id (precedent: several
+#     :free previews went EOL within weeks), so not added to FREE_MODELS or
+#     the cascade; re-probe and look for an AA entry over the next days.
+#   OR full 469 -> 476 (informational): +ergo-1.0:tee, +gemma-4-31b-it:tee,
+#   +qwen3.5/3.6/3.8-27b:tee, +gemini image/batch ids, +muse-ember-1.1:free;
+#   -stealth/tinsel-alpha (watch since 12-05, gone; never slotted),
+#   -z-ai/glm-5.2:tee. None referenced by us.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 chat still 404 for
+#   our key. No free Jev on OR (typesafe/jev-router still paid). Ollama
+#   decision search: 14 families, all already mentioned in this file. Router
+#   :9002 /v1/systemone (jev-example) 200 in 10s via qwen3.5:4b (department
+#   technical 0.96).
+#   Local: Ollama 0.40.22-rc1 (pre-release, 12-05; adds Inkling 2 Mini
+#   Metal speedup -- still 20 GB, no fit) on top of 0.40.21 stable;
+#   installed 0.40.13 (upgrade is the user's call).
+#   Web: no newly launched free provider found (roundups only); no new
+#   open-weight release that is free on our providers or fits 16 GB.
+#   Snapshots in /tmp/scout-1209/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-09;
+#   artificialanalysis.ai/articles/meta-s-muse-ember-is-the-cheapest-model-
+#   scoring-36-on-the-intelligence-index (2026-11-09, search summary);
+#   ollama.com/search?c=decision, api.github.com/repos/ollama/ollama/releases
+#   -- checked 2026-12-09.
 categories:
 
   reasoning:
