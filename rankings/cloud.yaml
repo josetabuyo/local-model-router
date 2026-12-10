@@ -5539,6 +5539,55 @@
 #   scoring-36-on-the-intelligence-index (2026-11-09, search summary);
 #   ollama.com/search?c=decision, api.github.com/repos/ollama/ollama/releases
 #   -- checked 2026-12-09.
+# NOTE 2026-12-10: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged), LAS channel not armed (mailbox empty);
+#   probes in parallel under caffeinate -s -i, one per model, one retry for
+#   429/503. OpenRouter /auth/key free_model_daily_requests 0/50 at start
+#   (9 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" but 62s (58s on
+#   12-09) -- 14th day without a timeout, 2nd slow day in a row; swap
+#   proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, AA 31 > slot 0 29): 200 "391"
+#   at 7s -- clean day 8 (window complete 12-09). Slot-0 promotion asked to
+#   the user, still not pinned.
+#   gemini-4-hydrogen (probe day 27): 200 "391" but 73s (6s on 12-09);
+#   promotion pending user.
+#   kimi-k3.1-pro (probe day 22): 503 at 15s, retry 200 "391" at 20s --
+#   harness-only, overload not EOL.
+#   NIM mistral-large-4-1t-a52b (watch): 200 at 2s (recovered from 12-09 hang).
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, nemotron-3.5-lightning-30b-a3b (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.1-flash-lite,
+#   3.5-flash, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, meta/muse-ember-1.1:free (watch, day 2 clean, 2s; still
+#   no AA/LMArena entry for 1.1).
+#   429 x2 (upstream "temporarily rate-limited", kept): gemma-4-31b-it:free,
+#   gemma-4-26b-a4b-it:free -- 3rd day in a row of upstream 429 on both.
+#   Catalogs vs 12-09: Groq 11, Gemini 68 identical.
+#   NIM 32 -> 33: * NEW WATCH thinkingmachines/inkling-2-mini (26B / 5.4B
+#     active MoE, Apache 2.0, 1M ctx, released 11-20). Probe 200 "391" at
+#     2s. AA Intelligence Index 20 (median of similar open models 10-11) --
+#     BELOW slot 0 minimax (29) and inkling-2-small (31), so it does not
+#     beat any slot 0; not added to FREE_MODELS or the cascade (same
+#     treatment as nemotron-3.5-lightning, AA 24). Locally still ~20 GB per
+#     the 11-21 note, no fit on 16 GB.
+#   OR :free 12 -> 11: -particle-ai/particle-1:free (flapping since 12-02,
+#     never in FREE_MODELS). OR full 476 -> 474 (-particle-1:free,
+#     -tencent/hy4-preview); none referenced.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 still 404 for our
+#   key. No free Jev on OR (typesafe/jev-router still paid). Router :9002
+#   /v1/systemone (jev-example) 200 in 11s.
+#   Local: Ollama latest still 0.40.22-rc1 (pre-release 12-05) / 0.40.21
+#   stable; installed 0.40.13 (upgrade is the user's call).
+#   Web: no new free provider found. December roundups mention MiniMax M4
+#   (weights "within weeks", not released), GLM-5.4 API (no weights), and an
+#   unverified "Gemma 4 12B" social-media claim -- not on our catalogs, no
+#   action. Snapshots in /tmp/scout-1210/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-10;
+#   artificialanalysis.ai/models/inkling-2-mini (Intelligence Index 20) and
+#   artificialanalysis.ai/providers/thinking-machines -- checked 2026-12-10;
+#   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-10.
 categories:
 
   reasoning:
