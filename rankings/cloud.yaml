@@ -5588,6 +5588,48 @@
 #   artificialanalysis.ai/models/inkling-2-mini (Intelligence Index 20) and
 #   artificialanalysis.ai/providers/thinking-machines -- checked 2026-12-10;
 #   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-10.
+# NOTE 2026-12-11: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged), LAS channel not armed (mailbox empty);
+#   probes in parallel under caffeinate -s -i, one per model, one retry for
+#   429. OpenRouter /auth/key free_model_daily_requests 0/50 at start
+#   (7 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s -- recovered
+#   after two slow days (58s 12-09, 62s 12-10); 15th day without a timeout.
+#   Swap proposed 11-25 still pending user.
+#   thinkingmachines/inkling-2-small (NIM free, AA 31 > slot 0 29): 200 "391"
+#   at 2s -- clean day 9. Slot-0 promotion still pending the user.
+#   gemini-4-hydrogen (probe day 28): 200 "391" at 8s; promotion pending user.
+#   kimi-k3.1-pro (probe day 23): 200 "391" at 21s, first try (harness-only).
+#   200 OK <=6s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   step-5-preview, mistral-large-4-1t-a52b (watch, 6s),
+#   nemotron-3.5-lightning-30b-a3b (watch), inkling-2-mini (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.1-flash-lite,
+#   3.5-flash, 3.5-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, meta/muse-ember-1.1:free (watch, day 3 clean, 5s).
+#   429 x2 (upstream "temporarily rate-limited", kept): gemma-4-31b-it:free,
+#   gemma-4-26b-a4b-it:free -- 4th day in a row on both.
+#   Catalogs vs 12-10: NIM 33, Groq 11, OR :free 11, OR full 474 -- same
+#   counts, no referenced id missing. Gemini 68 -> 70: the two extra ids are
+#   non-chat endpoints (candidates never noted before: gemini-3.8-live /
+#   -live-extended-thinking, realtime voice from 09-15, and lyria-3.5,
+#   music) -- no text-category impact, no action.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 still 404 for our
+#   key. No free Jev on OR (typesafe/jev-router still paid). Router :9002
+#   /v1/systemone (jev-example) 200 in 8s (answered by qwen3.5:4b).
+#   Local: Ollama latest pre-release now 0.40.22-rc2 (published 12-05),
+#   stable 0.40.21; installed 0.40.13 (upgrade is the user's call).
+#   Web: no new free provider found (directories only repeat Plugsky /
+#   Requesty / Scaleway credit-style tiers, not OpenAI-free-forever). Open
+#   weights: Qwen4-35B-A3B, Amazon Ergo already on watch since 12-02/12-05;
+#   MiniMax M4 weights still "within weeks"; GLM-5.4 still API-only. No new
+#   16 GB-class local model found. Snapshots in /tmp/scout-1211/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-11;
+#   blog.google/.../gemini-3-8-live-gemini-3-8-live-extended-thinking/
+#   (2026-09-15), ai.google.dev/gemini-api/docs/models/lyria-3.5;
+#   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/;
+#   github.com/open-free-llm-api/awesome-freellm-apis;
+#   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-11.
 categories:
 
   reasoning:
