@@ -5673,6 +5673,48 @@
 #   github.com/ollama/ollama/releases/tag/v0.40.22;
 #   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/;
 #   free-llm.com/guides/free-llm-apis-november-2026-what-changed -- checked 2026-12-12.
+# NOTE 2026-12-13: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged); probes in parallel under caffeinate -s -i,
+#   one per model, one retry for non-200. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (7 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 400 "DEGRADED function
+#   cannot be invoked" (0-1s), 2/2 probes. NOT EOL (still listed in
+#   /v1/models) -- NIM-side function state. Same 400 on mistral-large-4-1t-a52b
+#   (watch) and step-5-preview. Router cascade verified live: best:reasoning on
+#   /cloud fell through to groq/openai/gpt-oss-120b ("391", fallback_used,
+#   error recorded). If minimax is still DEGRADED tomorrow, the pending slot-0
+#   swap (inkling-2-small, AA 31 > 29, proposed 11-25/12-09) becomes urgent.
+#   thinkingmachines/inkling-2-small (NIM free): 200 "391" at 10s -- clean
+#   day 11. Promotion still pending the user.
+#   gemini-4-hydrogen (probe day 30): 503 high demand, retry 200 at 6s.
+#   gemini-3.5-flash: 503, retry 200 at 67s. kimi-k3.1-pro: 200 at 11s.
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b (watch), inkling-2-mini (watch); Groq
+#   gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini 3.1-flash-lite,
+#   3.5-flash-lite; OR nemotron-3.5-super-vl:free, nano-omni:free,
+#   meta/muse-ember-1.1:free (watch, day 5 clean).
+#   429 x2 (upstream "temporarily rate-limited", kept): gemma-4-31b-it:free,
+#   gemma-4-26b-a4b-it:free -- 6th day in a row. Drop decision due 12-14.
+#   Catalogs vs 12-12: NIM 33, Groq 11, Gemini 70, OR :free 11, OR full 466
+#   -- all identical.
+#   Decision models: NIM perplexity-ai/pplx-decider-v1.3 still 404 for our
+#   key. Router :9002 /v1/systemone (jev-example) 200 in 8s, answered by
+#   qwen3.5:4b. Note: DEFAULT_LOCAL_MODEL d3:4b-nvfp4 is no longer in
+#   `ollama list` (only qwen3.5:4b/2b, bge-m3, all-minilm) -- the cascade
+#   already lands on qwen3.5:4b, consistent with the 11-03 one-resident
+#   decision; no code change.
+#   Local: Ollama latest 0.40.22 stable (12-05), no new release; installed
+#   0.40.13. The "Gemma 4 12B" claim flagged 12-10 resolves to the existing
+#   ollama.com/library/gemma4:12b tag (~2 months old, 7.7 GB) -- not new and
+#   over the one-resident ~3.4 GB budget. No new 16 GB-class model.
+#   Web: no new free provider; December open weights unchanged (Qwen4-35B-A3B,
+#   MiniMax M4 weights pending, GLM-5.4 API-only, Amazon Ergo) -- all on
+#   watch. Snapshots in /tmp/scout-1213/.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-13;
+#   api.github.com/repos/ollama/ollama/releases; ollama.com/library/gemma4/tags;
+#   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/
+#   -- checked 2026-12-13.
 categories:
 
   reasoning:
