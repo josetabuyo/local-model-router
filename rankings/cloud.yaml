@@ -5758,6 +5758,51 @@
 #   api.github.com/repos/ollama/ollama/releases; nocode.mba/ai-release-tracker/2026/12;
 #   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/
 #   -- checked 2026-12-14. Snapshots in /tmp/scout-1214/.
+# NOTE 2026-12-15: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (100%, charged); probes in parallel under caffeinate -s -i,
+#   one per model, one retry for non-200. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start (9 sent by this audit).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 2s.
+#   thinkingmachines/inkling-2-small (NIM free): 200 "391" at 4s -- clean
+#   day 13. Promotion still pending the user.
+#   gemini-4-hydrogen (probe day 32): 200 at 8s. kimi-k3.1-pro: 200 at 18s.
+#   200 OK <=3s, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b (watch), inkling-2-mini (watch),
+#   mistral-large-4-1t-a52b (watch); Groq gpt-oss-120b, gpt-oss-20b,
+#   qwen/qwen3.8-27b; Gemini 3.1-flash-lite, 3.5-flash, 3.5-flash-lite; OR
+#   nemotron-3.5-super-vl:free, nano-omni:free, meta/muse-ember-1.1:free
+#   (watch; recovered, still listed on its announced last free day).
+#   429 x2 (upstream, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free --
+#   8th day in a row. Tested the obvious alternative, the same two ids on
+#   the Gemini API with our key: both listed, but 503 on 2/2 probes each. So
+#   moving them to the gemini provider does not help today. Drop/keep
+#   decision remains with the user.
+#   NEW on NIM: qwen/qwen4-35b-a3b -- 200 on 2/2 (0.8s "391"; 5.4s coding
+#   prompt, 1002 tokens, finish stop). Apache 2.0, released 2026-12-04. AA
+#   Intelligence Index v5.0.2 25 (xhigh; 23 high/low, 14 non-reasoning) <
+#   slot 0 minimax 29 and inkling-2-small 31, ~ nemotron-3.5-super-vl 26.
+#   Not added; watch.
+#   NEW on OR: z-ai/glm-5.3:free (and alias ~z-ai/glm-latest:free) -- AA
+#   v5.0.2 32 (max; 23 low), above slot 0, but 429 "overloaded" on 2/2. One
+#   single provider (Decart, fp4), uptime_last_30m 20%. Note AA scores are
+#   not measured on fp4. Not added; watch for clean days.
+#   Catalogs vs 12-14: NIM 34 (+qwen4-35b-a3b), Groq 11, Gemini 70, OR :free
+#   13 (+2 above), OR full 469 (+3: those 2 and the paid
+#   deepseek-v4.1-flash-1214, DeepSeek's 12-14 update).
+#   Decision models: OR typesafe/jev-router still paid (pricing -1, no
+#   :free); NIM pplx-decider-v1.3 still listed. Router :9002 /v1/systemone
+#   (jev-example) 200 in 7.5s, answered by qwen3.5:4b. Ollama tags:
+#   qwen3.5:4b/2b, bge-m3, all-minilm (d3 still not installed).
+#   Local: Ollama 0.40.23-rc0 (12-14, prerelease): MLX Metal kernels for
+#   Qwen MoE / Qwen4 sparse attention, Inkling 2 Small support. Latest
+#   stable is still 0.40.22; installed 0.40.13.
+#   Web: no new free provider found.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-15;
+#   openrouter.ai/api/v1/models/z-ai/glm-5.3:free/endpoints;
+#   artificialanalysis.ai/models/qwen4-35b-a3b;
+#   artificialanalysis.ai/models/glm-5-3;
+#   github.com/ollama/ollama/releases/tag/v0.40.23-rc0 -- checked 2026-12-15.
 categories:
 
   reasoning:
