@@ -5803,6 +5803,63 @@
 #   artificialanalysis.ai/models/qwen4-35b-a3b;
 #   artificialanalysis.ai/models/glm-5-3;
 #   github.com/ollama/ollama/releases/tag/v0.40.23-rc0 -- checked 2026-12-15.
+# NOTE 2026-12-16: Daily audit -- checked, NO ranking/cascade changes; one
+#   strong decision-model proposal (below), waiting for the user.
+#   Run on AC POWER (100%, charged); probes in parallel under caffeinate -s -i,
+#   one per model, one retry for non-200. OpenRouter /auth/key
+#   free_model_daily_requests 0/50 at start, 3/50 at the end.
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 5s.
+#   thinkingmachines/inkling-2-small (NIM free): 200 "391" at 9s -- clean
+#   day 14. Promotion still pending the user.
+#   200 OK, all answered "391": NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b, inkling-2-mini, qwen4-35b-a3b (last three
+#   watch) <=2s; Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b <=1s; Gemini
+#   3.5-flash-lite 3s, 3.1-flash-lite 11s; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free, muse-ember-1.1:free (watch) 1s.
+#   Capacity failures, all kept: gemini-3.5-flash 503 "high demand" 2/2;
+#   gemini-4-hydrogen real 90s timeout 2/2 (bench-only, promotion on hold);
+#   kimi-k3.1-pro 503 "Overloaded" 2/2 (bench-only).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free --
+#   9th day in a row, drop/keep decision with the user; z-ai/glm-5.3:free
+#   (watch, 2nd day).
+#   EOL: NIM mistralai/mistral-large-4-1t-a52b -- 410 "end of life on
+#   2026-12-15T09:00:00Z". Watch item only, never in ranking or FREE_MODELS.
+#   meta/muse-ember-1.1:free: AA v5.0.2 41, above slot 0 (29), but OR lists
+#   expiration_date 2026-12-16 -- not added.
+#   NEW free decision models, both work with keys we already have:
+#     nvidia/nemotron-3.5-decision-8b (NIM, catalog 12-15, open weights,
+#     OpenMDW 1.1) -- POST integrate.api.nvidia.com/v1/systemone, same body
+#     and answer shape as our endpoint. AA Decision Index v2.1 66 (NVFP4
+#     checkpoint, not the hosted FP8 API).
+#     gemini-decision-2 (12-15) -- same API as decision-1, free tier 200 RPM /
+#     50k TPM / 10k RPD; thresholds need recalibrating vs decision-1.
+#   Own runs on plans/systemone-cases.json (36 answers) / -luganense (13):
+#     nemotron-3.5-decision-8b  36/36  13/13  p50 0.61s / 0.59s
+#     gemini-decision-1         36/36  13/13  p50 0.55s / 0.50s
+#     gemini-decision-2         35/36  13/13  p50 1.10s / 1.09s (max 10.25s)
+#     router (qwen3.5:4b local) 28/36  13/13  p50 2.75s / 1.30s
+#   Not wired: it would send decision text to a cloud provider. Proposal in
+#   plans/gemini-decisions.md, section "Update 2026-12-16".
+#   Catalogs vs 12-15: NIM 33 (-mistral-large-4, -nemotron-3.5-content-safety,
+#   +nemotron-3.5-decision-8b), Groq 11, Gemini 71 (+gemini-decision-2,
+#   +lyria-4, -lyria-realtime-exp), OR :free 14 (+scaledown/toolcall-fast:free,
+#   tool-call-only, not chat), OR full 473 (+lyria-4, juice-1,
+#   qwen3.8-flash-next, deepseek-v4.1-flash-1214:batch, all paid;
+#   -ling-3.0-flash-vl). OR typesafe/jev-router still paid.
+#   Local: ollama nemotron-3.5-bolt gained e2b tags (12-15): e2b-nvfp4 4.0 GB,
+#   q4_K_M 4.1 GB, tools + thinking, text only. Fits the <=5 GB budget; no
+#   independent benchmark found, not pulled. Watch. qwen3.8-flash-next (AA 28,
+#   ~180B weights) does not fit 16 GB. Ollama has no new release (0.40.22
+#   stable, 0.40.23-rc0); installed 0.40.13.
+#   Web: no new free provider integrated; freellm.net lists nine free OpenCode
+#   Zen models (12-06), limits not published there. Not evaluated.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-16;
+#   build.nvidia.com/nvidia/nemotron-3.5-decision-8b;
+#   aistudio.google.com/docs/models/gemini-decision-2, /docs/changelog,
+#   /docs/rate-limits; artificialanalysis.ai/models/muse-ember-1-1,
+#   /models/qwen3-8-flash-next; ollama.com/library/nemotron-3.5-bolt/tags;
+#   freellm.net/changelog -- checked 2026-12-16.
 categories:
 
   reasoning:

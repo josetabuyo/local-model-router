@@ -70,3 +70,40 @@ text. It uses the same question vocabulary as TypeSafe Jev's System One: `noul`,
 - siliconangle.com/2026/11/11/google-enters-the-decision-model-market-with-gemini-decisions-api/
 - marktechpost.com/2026/11/11/google-gemini-decisions-api-gemini-decision-1/
   (Jev 1.14 comparison as quoted in search results; page returned 403 to fetch)
+
+## Update 2026-12-16: NVIDIA now has a simpler free option
+
+Two free decision models appeared on 2026-12-15. Both work with keys already in
+`.env`. Accuracy is over hand-labelled answers, one run each:
+
+| Backend | systemone-cases | luganense | p50 | Max |
+|---|---|---|---|---|
+| NIM `nvidia/nemotron-3.5-decision-8b` | 36/36 | 13/13 | 0.61 s / 0.59 s | 0.68 s |
+| `gemini-decision-1` | 36/36 | 13/13 | 0.55 s / 0.50 s | 7.84 s |
+| `gemini-decision-2` | 35/36 | 13/13 | 1.10 s / 1.09 s | 10.25 s |
+| Router today (`qwen3.5:4b`, local) | 28/36 | 13/13 | 2.75 s / 1.30 s | 2.85 s |
+
+The sets are small (12 and 13 cases), so a one-answer gap between the cloud
+models means nothing. The gap to the local model is eight answers.
+
+**Recommendation:** wire `nvidia` first, not Gemini.
+
+- It takes our exact body (`model`, `state`, `questions`) at
+  `POST https://integrate.api.nvidia.com/v1/systemone` with `NVIDIA_API_KEY`,
+  and returns our `answers` shape. In `call_jev` it is one more base URL and key,
+  plus entries in `DEFAULT_MODELS`, `TIMEOUTS` and `provider_chain`.
+- The weights are open (OpenMDW 1.1).
+- NVIDIA's page says the hosted API needs a "preview-authorized" key and is under
+  its API Trial Terms. Ours works today; the rate limit is not published there.
+- `gemini-decision-1` is a good second cloud fallback. Moving to
+  `gemini-decision-2` needs thresholds recalibrated, per Google's docs.
+
+**Decision for the user:** decision text would leave the Mac.
+
+1. `laya,ollama-chat,nvidia,...`: local first, cloud only if local fails. Private,
+   but accuracy stays at the local model's level.
+2. `nvidia,laya,ollama-chat,...`: more accurate and faster, but every decision
+   goes to NVIDIA.
+
+Sources: own runs 2026-12-16; build.nvidia.com/nvidia/nemotron-3.5-decision-8b;
+aistudio.google.com/docs/models/gemini-decision-2 (read 2026-12-16).
