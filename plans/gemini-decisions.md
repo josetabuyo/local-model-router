@@ -107,3 +107,28 @@ models means nothing. The gap to the local model is eight answers.
 
 Sources: own runs 2026-12-16; build.nvidia.com/nvidia/nemotron-3.5-decision-8b;
 aistudio.google.com/docs/models/gemini-decision-2 (read 2026-12-16).
+
+## Update 2026-12-17: a better local option, `d3.1-nano`
+
+`d3.1-nano:2b-nvfp4` (2.2B, Apache 2.0, 2.6 GB) was measured on an isolated
+Ollama 0.40.23, with the same cases as above. Two runs, same accuracy.
+
+| Backend | systemone-cases | luganense | p50 | Memory |
+|---|---|---|---|---|
+| `d3.1-nano:2b-nvfp4`, local | 32/36 | 13/13 | 0.44 s / 0.32 s | 2.6 GB |
+| Router today (`qwen3.5:4b`, local) | 28/36 | 13/13 | 2.75 s / 1.30 s | 3.2 GB |
+| NIM `nvidia/nemotron-3.5-decision-8b` | 36/36 | 13/13 | 0.61 s / 0.59 s | cloud |
+
+It keeps the text on the Mac. Two of its four misses are mild frustration scored
+on calm messages; the other two are one angry Spanish message.
+
+To adopt it, if the user approves:
+
+1. Upgrade Ollama (installed 0.40.13) to 0.40.23. `brew services restart` drops
+   `OLLAMA_MAX_LOADED_MODELS=2`, so set it again.
+2. `ollama pull d3.1-nano:2b-nvfp4`, set `JEV_LOCAL_MODEL` to it, and put the
+   `ollama` provider before `ollama-chat` in `JEV_PROVIDER_ORDER`.
+3. Check memory with qwen loaded too (about 5.8 GB together). Not tested: `d3:4b`
+   plus qwen did not fit on a busy 16 GB Mac.
+
+With NIM as fallback after it, cloud is used only when the local model fails.

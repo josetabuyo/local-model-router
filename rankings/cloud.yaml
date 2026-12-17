@@ -5860,6 +5860,61 @@
 #   /docs/rate-limits; artificialanalysis.ai/models/muse-ember-1-1,
 #   /models/qwen3-8-flash-next; ollama.com/library/nemotron-3.5-bolt/tags;
 #   freellm.net/changelog -- checked 2026-12-16.
+# NOTE 2026-12-17: Daily audit -- checked, NO ranking/cascade changes; one new
+#   local decision-model candidate (below), waiting for the user.
+#   Run on AC POWER (80%); probes in parallel under caffeinate -s -i, one per
+#   model, one retry for non-200. OpenRouter free_model_daily_requests 0/50 at
+#   start, 2/50 at the end.
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" but slow, 53s (5s on
+#   12-16). thinkingmachines/inkling-2-small (NIM free): 200 at 10s -- clean
+#   day 15. Promotion still pending the user.
+#   200 OK, all answered "391", <=3s: NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b, inkling-2-mini, qwen4-35b-a3b (last three
+#   watch); Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.5-flash-lite, 3.1-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free.
+#   Capacity failures, all kept: gemini-3.5-flash 90s timeout, retry 200 at
+#   59s; gemini-4-hydrogen 90s timeout 2/2 (2nd day, bench-only);
+#   kimi-k3.1-pro 503 2/2 (2nd day, bench-only).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free --
+#   10th day in a row, drop/keep decision with the user; z-ai/glm-5.3:free
+#   (watch, 3rd day).
+#   EOL: OR meta/muse-ember-1.1:free -- 404 "unavailable for free", as
+#   announced. Watch item only, never in ranking or FREE_MODELS.
+#   NEW local decision model: d3.1-nano (Semantic Router Labs, 2.2B, Apache
+#   2.0, text + images, 2b-nvfp4 2.6 GB). Support announced in Ollama 0.40.23.
+#   Publisher-reported 62.96 on Jev Decision Index 0.3. Own runs (2, identical
+#   accuracy) on an isolated 0.40.23 in /tmp, since deleted:
+#     d3.1-nano:2b-nvfp4    32/36  13/13  p50 0.44s / 0.32s  2.6 GB loaded
+#     router (qwen3.5:4b)   28/36  13/13  p50 2.75s / 1.30s  3.2 GB (12-16)
+#   Not wired: needs the Ollama upgrade (installed 0.40.13; not tested there)
+#   and is a second resident model beside qwen. See plans/gemini-decisions.md,
+#   "Update 2026-12-17".
+#   Also new in Ollama: nemotron-3.5-decision (same 8B as the NIM one; smallest
+#   tag 7.2 GB, over the 5 GB budget) and clef-2 (35 GB). Neither fits.
+#   Ollama 0.40.23 is now STABLE (published 12-14), also faster Qwen 3.5 on
+#   Apple silicon per its release notes.
+#   gemini-3.8-flash: free tier now shown on Google's pricing page and AA
+#   v5.0.2 31 (high), above slot 0 (29), but 503 2/2 today and AA marks it
+#   deprecated. Not added.
+#   Discarded: Cloudflare @cf/deepseek-ai/deepseek-v4.1-flash-1214, listed as
+#   free by freellm.net; Cloudflare's model page requires a paid plan.
+#   Catalogs vs 12-16: NIM 33 and Groq 11 identical; Gemini 73
+#   (+gemini-live-1, +gemini-live-duplex-1, not chat); OR :free 13
+#   (-muse-ember-1.1:free), OR full 473 (+meta/muse-ember-1.1, paid). OR
+#   typesafe/jev-router still paid.
+#   Decision endpoints (jev-example): NIM nemotron-3.5-decision-8b 200; router
+#   :9002 200 in 9.1s via qwen3.5:4b.
+#   Web: no new free provider found; MiniMax M4 weights announced, not seen.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-17;
+#   github.com/ollama/ollama/releases/tag/v0.40.23;
+#   ollama.com/library/d3.1-nano, /library/nemotron-3.5-decision;
+#   developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214;
+#   aistudio.google.com/docs/pricing;
+#   artificialanalysis.ai/models/gemini-3-8-flash; freellm.net/changelog;
+#   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights
+#   -- checked 2026-12-17.
 categories:
 
   reasoning:
