@@ -5915,6 +5915,48 @@
 #   artificialanalysis.ai/models/gemini-3-8-flash; freellm.net/changelog;
 #   tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights
 #   -- checked 2026-12-17.
+# NOTE 2026-12-18: Daily audit -- checked, NO ranking/cascade changes.
+#   Run on AC POWER (80%); probes in parallel under caffeinate -s -i, one per
+#   model, one retry for non-200. OpenRouter free_model_daily_requests 0/50 at
+#   start, 2/50 by the end (only the two 200 OR probes count).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: 200 "391" at 20s (53s 12-17).
+#   thinkingmachines/inkling-2-small (NIM free): 200 at 7s -- clean day 16.
+#   Promotion still pending the user.
+#   200 OK, all answered "391", <=3s: NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b, inkling-2-mini, qwen4-35b-a3b (last three
+#   watch); Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.5-flash-lite, 3.1-flash-lite; OR nemotron-3.5-super-vl:free,
+#   nano-omni:free.
+#   Capacity failures, all kept: gemini-3.5-flash 90s timeout, retry 200 at
+#   8s; gemini-4-hydrogen 503 + 90s timeout (3rd day, bench-only);
+#   kimi-k3.1-pro 503, retry 200 at 22s (bench-only).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free --
+#   11th day in a row, drop/keep decision still with the user; z-ai/glm-5.3:free
+#   (watch, 4th day).
+#   Decision endpoints (jev-example): NIM nemotron-3.5-decision-8b 200 0.6s;
+#   router :9002 200 in 10.3s via qwen3.5:4b. Ollama installed 0.40.13 (no
+#   change); d3.1-nano proposal of 12-17 still waits for the 0.40.23 upgrade.
+#   Ollama: 0.40.24-rc2 (pre-release, 12-17) -- MolmoWeb2 browser agent, more
+#   reliable OpenAI-compat tool calling, Qwen4 draft-model crash fix on Apple
+#   silicon, better macOS memory tracking. Nothing to pin; 0.40.23 stays the
+#   upgrade target. ollama.com decision catalog unchanged (all known).
+#   Catalogs vs 12-17: NIM 33, Groq 11, Gemini 73, OR :free 13 -- identical.
+#   OR full 472 (+mistralai/mistral-5-flash, +mistralai/mistral-5-nano, both
+#   paid; +deepseek-v4.1-flash-1214:tee paid; -meta/muse-spark-1.2/1.3-
+#   contributor, -morph-v3-fast:batch, -qwen/qwen3.8-flash-next).
+#   NEW (watch only): Mistral 5 Flash (~422B/24B active) and 5 Nano (~95B/7B
+#   active), open-weight PREVIEWS released 12-17. Paid on OR, not on NIM, no
+#   :free variant; AA has no score yet (vendor claims Flash ~ DeepSeek V4.1
+#   Flash, AA 39). Nano at 95B total does not fit 16 GB locally. Recheck for a
+#   NIM free endpoint and an AA score.
+#   Web: no new free provider (directories list Plugsky/Requesty, known
+#   limited free plans; nothing beyond them).
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-18;
+#   github.com/ollama/ollama/releases/tag/v0.40.24-rc2;
+#   techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models;
+#   cellcog.ai/blog/mistral-5-flash-nano; ollama.com/search?c=decision;
+#   github.com/open-free-llm-api/awesome-freellm-apis -- checked 2026-12-18.
 categories:
 
   reasoning:
