@@ -5957,6 +5957,60 @@
 #   techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models;
 #   cellcog.ai/blog/mistral-5-flash-nano; ollama.com/search?c=decision;
 #   github.com/open-free-llm-api/awesome-freellm-apis -- checked 2026-12-18.
+# NOTE 2026-12-19: Daily audit -- NO ranking/cascade changes, but SLOT 0 IS DOWN.
+#   Run on AC POWER (80%); probes in parallel under caffeinate -s -i, one per
+#   model, one retry for non-200. OpenRouter free_model_daily_requests 0/50 at
+#   start (~4/50 by the end).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 90s, and a third
+#   try at 150s -- three genuine timeouts on AC while every other NIM model in
+#   the same batch answered in <=7s. Still listed in /v1/models (not EOL).
+#   Router check: POST :9002/cloud/v1/chat/completions best:reasoning -> 200
+#   "391" from groq/openai/gpt-oss-120b after 46s (falls through minimax). So
+#   the cascade still works, with ~45s of dead wait per call. Slot-0 swap is
+#   NOT done here (core reorder = user's call); candidates below.
+#   thinkingmachines/inkling-2-small (NIM free, AA 31): 200 at 7s -- clean day 17.
+#   200 OK, all answered "391", <=5s: NIM nemotron-3.5-super-vl-120b-a12b,
+#   nemotron-3.5-lightning-30b-a3b, inkling-2-mini, qwen4-35b-a3b (last three
+#   watch); Groq gpt-oss-120b, gpt-oss-20b, qwen/qwen3.8-27b; Gemini
+#   3.5-flash-lite, 3.1-flash-lite, gemini-4-hydrogen (4.7s, first clean day
+#   after 3); OR nemotron-3.5-super-vl:free, nano-omni:free.
+#   Capacity failures, kept: gemini-3.5-flash 503 + 90s timeout;
+#   kimi-k3.1-pro 90s timeout 2/2 (bench-only).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free, gemma-4-26b-a4b-it:free --
+#   12th day in a row, drop/keep decision still with the user; z-ai/glm-5.3:free
+#   (watch, 5th day).
+#   NEW, free on our GEMINI_API_KEY: models/gemini-4-helium (Google, 12-18,
+#   successor to Hydrogen, 1M ctx): 200 "391" at 5.2s. Artificial Analysis
+#   Intelligence Index v5.1 (NOTE: index rescaled again, v5.1): 50 at default
+#   "high" (= Hydrogen's top setting, ~43% fewer output tokens), 55 at xhigh,
+#   vs slot 0 minimax ~29. Caveat: AA-Omniscience non-hallucination fell from
+#   91.5% (Hydrogen) to 81.9%. Free-tier prompts train Google's models; RPD not
+#   published. Added to gemini_provider.FREE_MODELS (benchmark-only), NOT to the
+#   cascade -- strongest free slot-0 candidate together with inkling-2-small.
+#   NEW OR prime-intellect/intellect-4:free (created 12-19, 284B/13B active MoE
+#   post-trained from DeepSeek-V4-Flash-Base, MIT, 1M ctx): 200 "391" at 1.5s.
+#   Only vendor/press numbers (beats GLM-5.3 Flash on APEX-Agents/HLE; trails
+#   on DeepSWE/Terminal-Bench; GPQA 76.1 secondhand); no AA entry yet -> watch
+#   day 1. Too big for 16 GB locally.
+#   Decision endpoints (jev-example): NIM nemotron-3.5-decision-8b 200 0.6s;
+#   router :9002 200 in 7.8s via qwen3.5:4b.
+#   Ollama: v0.40.24 is now STABLE (12-17; MolmoWeb2 browser agent, Clef 2 on
+#   Windows/Linux, tool-calling fixes). Installed still 0.40.13; the d3.1-nano
+#   proposal (needs >= 0.40.23) still waits for the user's upgrade.
+#   Catalogs vs 12-18: NIM 33, Groq 11 identical; Gemini 75 (+gemini-4-helium,
+#   +gemini-helium); OR :free 14 (+intellect-4:free); OR full 477
+#   (+gemini-helium paid, +intellect-4, +nex-agi/nex-ic paid EDA model,
+#   +ergo-1.0:batch, +kimi-k3:tee; -z-ai/glm-4.5, -glm-4.5v, -glm-5-turbo; none
+#   referenced).
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com -- 2026-12-19;
+#   github.com/ollama/ollama/releases/tag/v0.40.24;
+#   9to5google.com/2026/12/18/gemini-helium;
+#   xenospectrum.com/en/gemini-helium-benchmark-price-comparison;
+#   x.com/ArtificialAnlys/status/2133972238105981045;
+#   openrouter.ai/prime-intellect/intellect-4:free;
+#   alphasignal.ai/news/prime-intellect-s-intellect-4-runs-284b-open-coding-agents-on-13b-active-compute
+#   -- checked 2026-12-19.
 categories:
 
   reasoning:
