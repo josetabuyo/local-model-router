@@ -6011,6 +6011,53 @@
 #   openrouter.ai/prime-intellect/intellect-4:free;
 #   alphasignal.ai/news/prime-intellect-s-intellect-4-runs-284b-open-coding-agents-on-13b-active-compute
 #   -- checked 2026-12-19.
+# NOTE 2026-12-20: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 2.
+#   Run on AC POWER (80%); probes in parallel under caffeinate, one per model,
+#   one retry for non-200. OpenRouter free_model_daily_requests 0/50 at start
+#   (~9/50 by the end).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s and at 150s --
+#   5/5 genuine timeouts over two days on AC, while other NIM models in the
+#   same batch answered in 2-4s. Still listed in /v1/models (not EOL).
+#   Router check: :9002/cloud best:reasoning -> 200 "391" from
+#   groq/openai/gpt-oss-120b after 46s (same ~45s dead wait as 12-19).
+#   Slot-0 swap still NOT done here (core reorder = user's call); candidates
+#   unchanged: thinkingmachines/inkling-2-small (NIM, AA 31) -- 200 but slow
+#   today (42s, 16s on retry), clean day 18; gemini-4-helium (AA v5.1 50) --
+#   200 at 4.9s, clean day 2.
+#   200 OK, all "391": NIM nemotron-3.5-super-vl-120b-a12b 3s,
+#   nemotron-3.5-lightning-30b-a3b 4s, inkling-2-mini 2s, qwen4-35b-a3b 2s
+#   (last three watch); Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b <1s;
+#   Gemini 3.1-flash-lite 1s, 3.5-flash-lite 2s; OR nemotron-3.5-super-vl:free
+#   2s, nano-omni:free 1s; OR z-ai/glm-5.3:free 200 on retry (first 200 after
+#   5 days of 429; watch).
+#   Capacity failures, kept: gemini-3.5-flash 503 then 200 at 42s;
+#   gemini-4-hydrogen 503 2/2 (bench-only; Helium is its successor -- drop
+#   from FREE_MODELS if it keeps failing); kimi-k3.1-pro 90s timeout 2/2
+#   (bench-only, 2nd day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free (13th day),
+#   gemma-4-26b-a4b-it:free (13th day) -- drop/keep still with the user;
+#   prime-intellect/intellect-4:free 429 2/2 (watch day 2, still no AA entry).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone -> 400
+#   "DEGRADED function cannot be invoked" (first failure; it was the
+#   recommended cloud decision model, proposal still pending -- one more
+#   reason not to wire it blind). Router :9002/v1/systemone 200 in 10.9s via
+#   qwen3.5:4b. OR typesafe/jev-router still paid.
+#   Ollama: v0.40.25 STABLE (12-19): mlxrunner speculative drafting,
+#   NemoChonk = Mistral 5 support, + meta muse-glimmer-1.5. Installed still
+#   0.40.13 (d3.1-nano proposal needs >= 0.40.23, waits on the user).
+#   NEW, local watch only: meta/muse-glimmer-1.5 (30B dense, open weights,
+#   1M ctx; OR paid $0.30/$1.20, created 12-18) -- Ollama tags 19 GB even at
+#   nvfp4/q4 -> does NOT fit 16 GB. No AA / LMArena entry found yet (Glimmer
+#   1.0 was AA 35 on v4.1.1). Mistral 5 Nano (~95B/7B active) also too big.
+#   Catalogs vs 12-19: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 479 (+2, incl. muse-glimmer-1.5; none referenced).
+#   No new free provider found in the web sweep.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002 --
+#   2026-12-20; github.com/ollama/ollama/releases/tag/v0.40.25;
+#   ollama.com/library/muse-glimmer-1.5/tags;
+#   openrouter.ai/meta/muse-glimmer-1.5;
+#   artificialanalysis.ai/articles/muse-glimmer -- checked 2026-12-20.
 categories:
 
   reasoning:
