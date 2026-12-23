@@ -6165,6 +6165,47 @@
 #   api.github.com/repos/ollama/ollama/releases; tech-insider.org (December
 #   open models roundup); thenewstack.io/subquadratic-savant-context-window
 #   -- checked 2026-12-22.
+# NOTE 2026-12-23: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 5.
+#   Run on AC POWER (80%); probes in parallel under caffeinate -s -i, one per
+#   model, one retry for non-200. OpenRouter free_model_daily_requests 0/50 at
+#   start, 2/50 after 12 calls (upstream 429s do not count).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 2/2 (11/11 over
+#   five days). Still listed in /v1/models (not EOL). NIM was slow across the
+#   board today (inkling-2-mini 40s, qwen4-35b-a3b 000 then 88s,
+#   nemotron-3.5-super-vl 502 then 200 in 2.2s).
+#   Router check (new prompt, x_router.cached=false): :9002/cloud
+#   best:reasoning -> 200 from groq/openai/gpt-oss-120b after 46.1s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     gemini-4-helium: 503 2/2 again (5s, 36s) -- second failing day in a row.
+#     thinkingmachines/inkling-2-small (NIM): 200 at 17.4s, clean day 21,
+#       AA v5.1 28 -- still the steadiest candidate.
+#   200 OK, all "391": NIM nemotron-3.5-super-vl-120b-a12b (retry),
+#   nemotron-3.5-lightning-30b-a3b 4.5s, inkling-2-mini 40s, qwen4-35b-a3b 88s
+#   (retry; last three watch); Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b
+#   <1s; Gemini 3.1-flash-lite 1.4s, 3.5-flash-lite 0.7s, hydrogen 6.4s (clean
+#   day 2), 3.5-flash 27s on retry (first try 90s timeout); OR
+#   nemotron-3.5-super-vl:free 1.7s, nano-omni:free 0.9s.
+#   Failures, kept: gemini-4-helium 503 2/2 (bench-only); kimi-k3.1-pro 90s
+#   timeout 2/2 (bench-only, 5th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (16th day; drop/keep still with the user); z-ai/glm-5.3:free and
+#   prime-intellect/intellect-4:free (watch).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 60s timeout
+#   then 400 "DEGRADED function cannot be invoked" -> down day 4, proposal on
+#   hold. Router :9002/v1/systemone 200 in 7.6s via qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: v0.40.25 still the latest release (12-19).
+#   Catalogs vs 12-22: NIM 33, Groq 11, Gemini 75, OR :free 14, OR full 488 --
+#   identical counts; newest OR entries the same as yesterday.
+#   Web sweep: no new free provider, no new open-weight release that is free on
+#   an integrated provider or fits 16 GB. MiniMax M4 / GLM-5.4 weights still not
+#   confirmed downloadable.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases; tech-insider.org (December
+#   open models roundup); essamamdani.com/blog/ai-model-releases-december-2026
+#   -- checked 2026-12-23.
 categories:
 
   reasoning:
