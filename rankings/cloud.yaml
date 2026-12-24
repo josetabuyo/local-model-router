@@ -6206,6 +6206,46 @@
 #   api.github.com/repos/ollama/ollama/releases; tech-insider.org (December
 #   open models roundup); essamamdani.com/blog/ai-model-releases-december-2026
 #   -- checked 2026-12-23.
+# NOTE 2026-12-24: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 6.
+#   Run on AC POWER (80%, not charging), probes in parallel (manual session,
+#   caffeinate not used; wall times all consistent with --max-time 90, no sleep
+#   artifacts). One retry for non-200. OpenRouter free_model_daily_requests
+#   0/50 at start, 2/50 after the run (upstream 429s do not count).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 2/2 (13/13 over
+#   six days). Still listed in /v1/models (not EOL).
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 "399" from groq/openai/gpt-oss-120b after 46.1s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     gemini-4-helium: 000 at 90s then 503 -- third failing day in a row.
+#     thinkingmachines/inkling-2-small (NIM): 200 at 21.6s, clean day 22.
+#   200 OK, all "391": NIM nemotron-3.5-super-vl-120b-a12b 2.1s,
+#   nemotron-3.5-lightning-30b-a3b 3.8s, inkling-2-mini 4.8s, qwen4-35b-a3b
+#   43s; Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b <0.5s; Gemini
+#   3.1-flash-lite 1.4s, 3.5-flash-lite 0.7s, 3.5-flash 13.4s, hydrogen 4.3s
+#   (clean day 3); OR nemotron-3.5-super-vl:free 2.0s, nano-omni:free 1.1s.
+#   Failures, kept: gemini-4-helium (bench-only); kimi-k3.1-pro 90s timeout
+#   2/2 (bench-only, 6th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (17th day; drop/keep still with the user); z-ai/glm-5.3:free and
+#   prime-intellect/intellect-4:free (watch).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 400
+#   "DEGRADED function cannot be invoked" (0.6s) -> down day 5, proposal on
+#   hold. Router :9002/v1/systemone 200 in 8.7s via qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: v0.40.26-rc0 published 2026-12-24 (pre-release); v0.40.25 latest
+#   stable. Local daemon still 0.40.13.
+#   Catalogs vs 12-23: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 490 (+2). New OR entries: tencent/hy4.1-flash (paid, $0.035/M in;
+#   Hy4 Flash family is 220B-A12B open weights, does not fit 16 GB) and
+#   openai/gpt-6.2-cyber (paid). No new :free.
+#   Web sweep: no new free provider; no new open-weight release that is free on
+#   an integrated provider or fits 16 GB. MiniMax M4 weights still unconfirmed.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases; huggingface.co/tencent/Hy4-flash;
+#   neurohive.io/en/news/tencent-hy4-flash-open-weights;
+#   essamamdani.com/blog/ai-model-releases-december-2026 -- checked 2026-12-24.
 categories:
 
   reasoning:
