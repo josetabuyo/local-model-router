@@ -6246,6 +6246,56 @@
 #   api.github.com/repos/ollama/ollama/releases; huggingface.co/tencent/Hy4-flash;
 #   neurohive.io/en/news/tencent-hy4-flash-open-weights;
 #   essamamdani.com/blog/ai-model-releases-december-2026 -- checked 2026-12-24.
+# NOTE 2026-12-25: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 7.
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start, 2/50 after
+#   the run (upstream 429s do not count).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 2/2 (15/15 over
+#   seven days). Still listed in /v1/models (not EOL).
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 "425" from groq/openai/gpt-oss-120b after 46.0s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     thinkingmachines/inkling-2-small (NIM): 200 at 8.4s, clean day 23.
+#     gemini-4-helium: 200 at 18.4s on the first try -- first good day after
+#       three failing ones (12-22 to 12-24).
+#   200 OK, all "391": NIM nemotron-3.5-super-vl-120b-a12b 1.3s,
+#   nemotron-3.5-lightning-30b-a3b 2.9s, qwen4-35b-a3b 1.2s, inkling-2-mini
+#   1.3s on retry (first try 503 "content safety screening is temporarily
+#   unavailable"); Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b <1s; Gemini
+#   3.1-flash-lite 7.3s, 3.5-flash-lite 3.0s, 3.5-flash 21.6s, hydrogen 4.6s
+#   (clean day 4); OR nemotron-3.5-super-vl:free 1.2s, nano-omni:free 1.2s.
+#   Failure, kept: kimi-k3.1-pro 90s timeout 2/2 (bench-only, 7th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (18th day; drop/keep still with the user); z-ai/glm-5.3:free and
+#   prime-intellect/intellect-4:free (watch).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 400
+#   "DEGRADED function cannot be invoked" 2/2 -> down day 6, proposal on hold.
+#   Router :9002/v1/systemone 200 in 8.0s via qwen3.5:4b (local). OR
+#   typesafe/jev-router still paid (-1 = variable pricing). Ollama decision
+#   catalog: nothing new under the 5 GB budget.
+#   Ollama: v0.40.26 now STABLE (Muse Glimmer tool calling, better MLX prompt
+#   cache reuse with Claude Code, faster Responses API streaming). Local daemon
+#   still 0.40.13.
+#   Catalogs vs 12-24: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 489 (-1: thinkingmachines/inkling-small, paid, not referenced).
+#   NEW local watch: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B (12-22, successor of
+#   Dory1.0-4B, OpenMDW-1.1, English only, 256K ctx, 1-4 loops per request).
+#   Vendor-only scores: AIME25 74.8 -> 94.6 and SWE-bench Verified 47.1 -> 65.5
+#   from 1 to 4 loops. Not runnable here yet: the only GGUF is BF16 (8.2 GB),
+#   llama.cpp PR #30306 (dory support) is still open, ollama.com has no dory.
+#   Evaluated, not added: GLM-5.4 weights are now public on HF
+#   (zai-org/GLM-5.4) but it is a flagship-size model, paid on OR and not on
+#   NIM; nvidia/Nemotron-Labs-Cascade-3-30B-A3B (12-18, agentic coding, open
+#   weights) is not on NIM/OR and is a 30B, too big for 16 GB beside a chat
+#   model. MiniMax M4 weights still not on HF. No new free provider found.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases;
+#   huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF;
+#   huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B;
+#   huggingface.co/zai-org/GLM-5.4; github.com/ggml-org/llama.cpp/pull/30306;
+#   mediaheavy.com/top-ai-news-2026.php -- checked 2026-12-25.
 categories:
 
   reasoning:
