@@ -6296,6 +6296,63 @@
 #   huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B;
 #   huggingface.co/zai-org/GLM-5.4; github.com/ggml-org/llama.cpp/pull/30306;
 #   mediaheavy.com/top-ai-news-2026.php -- checked 2026-12-25.
+# NOTE 2026-12-26: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 8;
+#   SLOT-0 CANDIDATE inkling-2-small FAILS FOR THE FIRST TIME.
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start, 3/50 after
+#   the run (upstream 429s do not count). All 000 reads below have wall time
+#   90.15s = --max-time exactly (real timeouts, not sleep artifacts).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 2/2 (17/17 over
+#   eight days). Still listed in /v1/models (not EOL).
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 "551" from groq/openai/gpt-oss-120b after 46s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     thinkingmachines/inkling-2-small (NIM): HTTP 000 at 90s 2/2 -- FIRST
+#       failure after 23 clean days (11-18..12-25). Still listed. Watch: if it
+#       fails again tomorrow it is no longer the "steady" pick.
+#     gemini-4-helium: 000 at 90s, then 200 "391" in 76.2s on the retry
+#       (slow; good 12-25, failing 12-22..12-24).
+#     Today neither candidate would beat the current groq fallback in latency.
+#   200 OK, all "391": NIM nemotron-3.5-super-vl-120b-a12b 2.1s,
+#   nemotron-3.5-lightning-30b-a3b 2.5s, qwen4-35b-a3b 1.7s, inkling-2-mini
+#   1.2s on retry (first try 503 "content safety screening is temporarily
+#   unavailable", same as 12-25); Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b
+#   <1s; Gemini 3.1-flash-lite 1.5s, 3.5-flash-lite 1.9s, hydrogen 3.0s (clean
+#   day 5); OR nemotron-3.5-super-vl:free 1.5s, nano-omni:free 0.8s,
+#   prime-intellect/intellect-4:free 0.7s (first 200 for this watch item; it
+#   was 429 every day before).
+#   Failures, kept: gemini-3.5-flash 503 2/2 (21.6s 200 on 12-25; transient
+#   overload, not EOL); kimi-k3.1-pro 90s timeout 2/2 (bench-only, 8th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (19th day; drop/keep still with the user); z-ai/glm-5.3:free (watch).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 400
+#   "DEGRADED function cannot be invoked" -> down day 7, proposal on hold.
+#   Router :9002/v1/systemone 200 in 10s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: no new release since v0.40.26 stable (12-24). Local daemon still
+#   0.40.13.
+#   Catalogs vs 12-25: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 491 (+2, both paid, not referenced): moonshotai/kimi-k3.2-flash
+#   ($0.30/M in, $1.20/M out; Moonshot's first Flash tier, 1M ctx, image+video
+#   input, released 12-21/22; vendor claims it beats DeepSeek-V4.1-Flash-1214
+#   on 29/33 tests; no official weights on HF, sources conflict on whether
+#   they will be published) and tencent/hy4.1-flash:tee ($0.15/M).
+#   NEW watch: kimi-k3.2-flash -- if it shows up free on NIM (as k3.1-pro did)
+#   or as :free on OR, probe it and look for an AA score.
+#   Dory2.0-4B local watch: llama.cpp PR #30306 still OPEN (updated 12-23);
+#   ollama.com/library/dory 404. Community MLX quants now exist on HF
+#   (netprojects/Nemotron-Labs-Dory2.0-4B-MLX-6bit/-8bit, -LayerFit-MLX-4bit),
+#   but nothing runs in our Ollama stack yet.
+#   No new free provider found.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases;
+#   api.github.com/repos/ggml-org/llama.cpp/pulls/30306;
+#   huggingface.co/api/models?search=Dory2.0;
+#   siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work;
+#   technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips
+#   -- checked 2026-12-26.
 categories:
 
   reasoning:
