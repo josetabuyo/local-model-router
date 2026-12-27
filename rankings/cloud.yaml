@@ -6353,6 +6353,73 @@
 #   siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work;
 #   technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips
 #   -- checked 2026-12-26.
+# NOTE 2026-12-27: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 9;
+#   inkling-2-small FAILS A SECOND DAY -> no longer the "steady" candidate.
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start. All 000
+#   reads have wall time ~90.15s = --max-time (real timeouts, not sleep).
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s, 2/2 (19/19 over
+#   nine days). Still listed in /v1/models (not EOL).
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 from groq/openai/gpt-oss-120b after 46s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     inkling-2-small (NIM): 000 at 90s 2/2, second failing day in a row.
+#     gemini-4-helium: 200 "391" in 18.5s, first try (76s on 12-26).
+#     groq/openai/gpt-oss-120b (current slot 1, already serving everything):
+#       200 in 0.5s. Simplest fix: move minimax below it, saves ~46s per call.
+#   200 OK, all "391", first try: NIM nemotron-3.5-super-vl-120b-a12b 2.2s,
+#   nemotron-3.5-lightning-30b-a3b 3.0s, qwen4-35b-a3b 0.9s, inkling-2-mini
+#   2.6s; Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b <1s; Gemini
+#   3.1-flash-lite 0.7s, 3.5-flash-lite 1.6s, hydrogen 3.5s (clean day 6); OR
+#   nemotron-3.5-super-vl:free 1.4s, nano-omni:free 1.3s.
+#   Failures, kept: gemini-3.5-flash 90s timeout then 503 (second failing day;
+#   only the last fallback of `context`); kimi-k3.1-pro 90s timeout 2/2
+#   (bench-only, 9th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (20th day; drop/keep still with the user); z-ai/glm-5.3:free and
+#   prime-intellect/intellect-4:free (both watch only).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 400
+#   "DEGRADED function cannot be invoked" -> down day 8, proposal on hold.
+#   Router :9002/v1/systemone 200 in 7.6s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: no new release since v0.40.26 stable (12-24). Local daemon still
+#   0.40.13.
+#   Catalogs vs 12-26: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 495 (only paid :tee variants added/removed).
+#   NEW LOCAL WATCH: FermionResearch/Neutrino-2 (HF 12-23), a compressed
+#   Inkling-2-Mini 26.4B at 4.84 GB (official 19.5 GB does not fit here).
+#   Vendor claims: 98.8% of the original's average over nine benchmarks (one of
+#   them drops to 78.8 vs 85.6), 131K context in 6.3 GB RAM, ~100 tok/s with a
+#   draft head / 44 without, on an M5 Air 16 GB. Needs macOS 26 (we have
+#   26.7.3, but an M1 Pro, so expect slower). `fermion serve` is
+#   OpenAI-compatible. NOT installed: no independent test found, runtime partly
+#   closed (compiled binary), does not run in Ollama, and the licence is free
+#   for personal/research use but commercial use needs registration under
+#   US$1M revenue/funding and a paid licence above. User's call to try it.
+#   NEW LOCAL DECISION WATCH: sensenova/SenseNova-Decision-4B (HF 12-21,
+#   Apache 2.0, base Qwen3.5-4B, GGUF Q4_K_M 2.76 GB + mmproj 0.67 GB): fits
+#   the budget, same choice/noul/score types as Jev, vendor Decision Index 75.80
+#   text / 79.02 vision. Primary languages Chinese/English (no Spanish claim),
+#   own runtime, not in the Ollama library -> not a JEV_LOCAL_MODEL candidate yet.
+#   Evaluated, discarded: LoyalAI/loyal-6gb (ternary Qwen3.8-27B, 6.16 GB,
+#   Apache 2.0; needs a patched llama.cpp, "first checkpoint", vendor-only
+#   scores); Ollama nemotron-cascade-3:30b (25 GB, no fit).
+#   Dory2.0-4B local watch: llama.cpp PR #30306 still OPEN (updated 12-23),
+#   ollama.com/library/dory 404; community GGUF quants now appearing on HF.
+#   kimi-k3.2-flash watch: AA index 43, tied with K3.1 Pro and MiniMax-M4; open
+#   weights promised "in the coming weeks", none on HF yet; still paid only.
+#   No new free provider found.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases;
+#   api.github.com/repos/ggml-org/llama.cpp/pulls/30306;
+#   huggingface.co/FermionResearch/Neutrino-2 (README, LICENSE.md);
+#   notebookcheck.net/26B-reasoning-model-squeezed-into-4-8-GB-runs-on-a-fanless-MacBook-Air.1487762.0.html
+#   (search summary); huggingface.co/sensenova/SenseNova-Decision-4B;
+#   huggingface.co/LoyalAI/loyal-6gb; ollama.com/library/nemotron-cascade-3/tags;
+#   artificialanalysis.ai/articles/kimi-k3-2-flash (search summary)
+#   -- checked 2026-12-27.
 categories:
 
   reasoning:
