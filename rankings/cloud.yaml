@@ -6420,6 +6420,58 @@
 #   huggingface.co/LoyalAI/loyal-6gb; ollama.com/library/nemotron-cascade-3/tags;
 #   artificialanalysis.ai/articles/kimi-k3-2-flash (search summary)
 #   -- checked 2026-12-27.
+# NOTE 2026-12-28: Daily audit -- NO ranking/cascade changes; SLOT 0 DOWN DAY 10;
+#   inkling-2-small FAILS A THIRD DAY; both big Gemini models slow.
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start.
+#   READING CAVEAT: a bug in the audit's own helper script (a `cat w?*` that
+#   re-read its own output file) filled the disk during the first round. File
+#   removed, 64 GB free again. The six slow/failed NIM and Gemini reads were
+#   repeated afterwards (75s cap) and agree with the first round; both shown.
+#   SLOT 0 NIM minimaxai/minimax-m3.1-flash: HTTP 000 at 90s 2/2, then 000 at
+#   75s (22/22 over ten days). Still listed in /v1/models (not EOL).
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 from groq/openai/gpt-oss-120b after 46s,
+#   fallback_used=true, minimax the failed primary.
+#   Slot-0 swap still NOT done here (core reorder = user's call). Candidates:
+#     groq/openai/gpt-oss-120b (current slot 1, already serving everything):
+#       200 in 0.5s. Simplest fix: move minimax below it, saves ~46s per call.
+#     gemini-4-helium: 200 "391" but 84s, then 70s -> too slow for slot 0 now.
+#     inkling-2-small (NIM): 000 at 90s 2/2, then 000 at 75s; third failing day.
+#   200 OK, all "391", first try: NIM nemotron-3.5-super-vl-120b-a12b 1.9s,
+#   nemotron-3.5-lightning-30b-a3b 3.1s, qwen4-35b-a3b 1.4s, inkling-2-mini
+#   1.4s; Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b ~0.5s; Gemini
+#   3.1-flash-lite 1.3s, 3.5-flash-lite 2.6s, 3.5-flash 29s then 16s (answers
+#   again after two failing days), hydrogen 42s then 70s (no errors, but 3.5s
+#   yesterday); OR nemotron-3.5-super-vl:free 1.8s, nano-omni:free 1.4s.
+#   intellect-4:free (watch) 429 then 200 in 0.6s.
+#   Failures, kept: kimi-k3.1-pro 000 at 90s 2/2, then 000 at 75s (bench-only,
+#   10th day).
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (21st day; drop/keep still with the user); z-ai/glm-5.3:free (watch only).
+#   Decision endpoints: NIM nemotron-3.5-decision-8b /v1/systemone 400
+#   "DEGRADED function cannot be invoked" -> down day 9, proposal on hold.
+#   Router :9002/v1/systemone 200 in 8.8s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: no new release since v0.40.26 stable (12-24). Local daemon still
+#   0.40.13. tev1 / nimble / d3.1-nano tags unchanged.
+#   Catalogs vs 12-27: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 496 (only +meta/muse-glimmer-1.5:tee, paid).
+#   Dory2.0-4B local watch: llama.cpp PR #30306 still OPEN (updated 12-23);
+#   new community MLX 4/6/8-bit and NVFP4 quants on HF (Xylolabs, 12-28), not
+#   tested here.
+#   NEW PROVIDER, evaluated and NOT proposed: Inferaft (inferaft.com/v1), an
+#   API gateway. Its pricing page offers 10M free tokens/day on DeepSeek V4.1
+#   Flash (max 4M per 5h), Google sign-in, no card, but only THROUGH JANUARY 8,
+#   for the first 25,000 workspaces; the "standard limits" after that carry no
+#   figure. Too short-lived to integrate; data-use terms not checked.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   api.github.com/repos/ollama/ollama/releases;
+#   api.github.com/repos/ggml-org/llama.cpp/pulls/30306;
+#   huggingface.co/api/models?search=Dory2.0; ollama.com/library/{tev1,nimble,
+#   d3.1-nano}/tags; inferaft.com/pricing; free-llm.com/llms-full.txt
+#   -- checked 2026-12-28.
 categories:
 
   reasoning:
