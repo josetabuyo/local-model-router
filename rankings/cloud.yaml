@@ -6472,6 +6472,61 @@
 #   huggingface.co/api/models?search=Dory2.0; ollama.com/library/{tev1,nimble,
 #   d3.1-nano}/tags; inferaft.com/pricing; free-llm.com/llms-full.txt
 #   -- checked 2026-12-28.
+# NOTE 2026-12-29: Daily audit -- NO ranking/cascade changes; NVIDIA NIM REJECTS
+#   OUR API KEY (HTTP 403) ON EVERY MODEL. Needs the user.
+#   Run on AC POWER (80%), probes in parallel under the cron's caffeinate -s -i,
+#   one retry for non-200. OpenRouter free_model_daily_requests 0/50 at start.
+#   NIM: all 7 probed chat models 403 2/2 in ~0.5s, body {"status":403,"title":
+#   "Forbidden","detail":"Authorization failed"}; two later calls minutes apart
+#   and /v1/systemone (decision-8b) also 403. Yesterday the same key got 200s.
+#   Controls: an invented key gets the SAME 403 body; no key at all gets 401.
+#   So it is the key/account, not the models. Expired or revoked key vs. account
+#   losing "Public API Endpoints" access: NOT determined, the API gives the same
+#   answer. NVIDIA forum threads report that 403 for accounts without the
+#   permission, with /v1/models still 200 (it is public here too: 33 models).
+#   NVIDIA status page: partial outage of Cloud Functions "Deployment Failures",
+#   open since 12-18, when this key still worked.
+#   No NIM model dropped: 403 says nothing about any model's life. Minimax,
+#   inkling-2-small, kimi and decision-8b health is UNKNOWN today, so their
+#   failing-day counts neither grow nor reset.
+#   Router check (new prompt, cached=false): :9002/cloud/v1/chat/completions
+#   best:reasoning -> 200 from groq/openai/gpt-oss-120b in 1.4s,
+#   fallback_used=true (403 fails fast, vs 46s with yesterday's hang).
+#   Slot-0 swap still NOT done here (core reorder = user's call).
+#   Gemini big models BOTH FAILING: gemini-4-helium 503 "high demand" then 000
+#   at 90s; gemini-4-hydrogen 000 at 90s 2/2. Neither is a slot-0 option today.
+#   200 OK, all "391", first try: Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b
+#   ~0.6s; Gemini 3.1-flash-lite 5.8s, 3.5-flash-lite 6.1s, 3.5-flash 17s;
+#   OR nemotron-3.5-super-vl:free 3.7s, nano-omni:free 3.2s.
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (22nd day; drop/keep still with the user). Watch only: z-ai/glm-5.3:free,
+#   intellect-4:free.
+#   Router :9002/v1/systemone 200 in 7.1s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Ollama: no new release since v0.40.26 stable (12-24). Local daemon still
+#   0.40.13. Decision library list unchanged vs 12-28.
+#   Catalogs vs 12-28: NIM 33, Groq 11, Gemini 75, OR :free 14 -- identical;
+#   OR full 491 (5 paid ids gone: claude-opus-4.1:batch and four gemini
+#   *-preview ids; none referenced here).
+#   Dory2.0-4B local watch: a SECOND llama.cpp PR is the active one, #32766 "Add
+#   Dory 2.0 support" (open, updated 12-29); #30306, tracked until now, is idle
+#   since 12-23. New small GGUFs, MouseWurX/Wicked-Dory2.0-4B-GGUF (1.5-3.0 GB,
+#   Q4_K_M 2.69 GB), would fit this Mac, but stock llama.cpp cannot open them:
+#   they need the author's fork (Lamplight). Not installed, not tested.
+#   Evaluated, not added: T-Decision-1-4B (Qwen3.5-4B base, Apache 2.0, card
+#   lists only ru/en); kimi-k3.2-flash first-party API live 12-28, paid
+#   $0.30/$1.20 per 1M, weights not released; Ling-3.3-flash (12-25, MIT, 560B,
+#   does not fit). No new free provider found in the web search.
+#   Rankings (LMArena / Artificial Analysis) not re-read today: no candidate.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   status.ngc.nvidia.com/api/v2/summary.json; forums.developer.nvidia.com/t/
+#   403-404-authorization-failed-on-integrate-api-nvidia-com/390099 (search
+#   summary); api.github.com/repos/ollama/ollama/releases;
+#   api.github.com/repos/ggml-org/llama.cpp/pulls/{30306,32766};
+#   huggingface.co/MouseWurX/Wicked-Dory2.0-4B-GGUF;
+#   huggingface.co/t-tech/T-Decision-1-4B; newaimodels.org/releases/2026-12
+#   -- checked 2026-12-29.
 categories:
 
   reasoning:
