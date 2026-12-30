@@ -6527,6 +6527,53 @@
 #   huggingface.co/MouseWurX/Wicked-Dory2.0-4B-GGUF;
 #   huggingface.co/t-tech/T-Decision-1-4B; newaimodels.org/releases/2026-12
 #   -- checked 2026-12-29.
+# NOTE 2026-12-30: Daily audit -- NO ranking/cascade changes; NVIDIA NIM STILL
+#   REJECTS OUR API KEY (HTTP 403, day 2). Needs the user. New local candidate.
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start.
+#   NIM: minimax-m3.1-flash and qwen4-35b-a3b 403 2/2 and decision-8b 403 1/1,
+#   same "Authorization failed" body. The other NIM models were NOT probed (same
+#   key). No model dropped; health unknown, failing-day counts frozen. Cause not
+#   determined (key vs account permission). Many forum threads, most from
+#   Sep-Oct, report this 403 with /v1/models still 200; for some, a new key did
+#   not fix it, and help@build.nvidia.com is the contact given there.
+#   Router check (new prompt, cached=false): best:reasoning -> 200 from
+#   groq/openai/gpt-oss-120b in 1.4s, fallback_used=true. Slot-0 swap still NOT
+#   done here (core reorder = user's call).
+#   Gemini: 4-hydrogen recovered (200, 3.2s); 4-helium FAILING day 2 (503, then
+#   000 at 90s); 3.5-flash 200 but 43s; 3.1-flash-lite 1.3s, 3.5-flash-lite 0.8s.
+#   200 OK "391" first try: Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b ~0.5s;
+#   OR nemotron-3.5-super-vl:free 1.4s, nano-omni:free 1.0s.
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (23rd day; drop/keep still with the user). Watch only: z-ai/glm-5.3:free,
+#   intellect-4:free.
+#   Router :9002/v1/systemone 200 in 7.4s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Catalogs identical to 12-29 (ids): NIM 33, Groq 11, Gemini 75, OR 491, of
+#   which 14 :free. Ollama: no release since v0.40.26; local daemon 0.40.13.
+#   LOCAL CANDIDATE (not installed, not tested, user's call): bonsai-2:9b, in the
+#   official Ollama library ~2 months, missed by earlier audits (only a 09-26
+#   lead on the 27B). Prism ML ternary build of Qwen3.5-9B, Apache 2.0, text +
+#   vision, 3.18 GB (registry manifest), requires Ollama 0.40.6, so it should
+#   load on the installed 0.40.13. About the size of the resident qwen3.5:4b
+#   (3.4 GB) but a 9B base. Its card has no quality scores for the 9B, so it
+#   needs our own benchmark before any swap. Also 4b 1.58 GB and 2b 0.91 GB.
+#   Ternary-Bonsai-2.5-27B (11-24, Qwen3.8-27B base): 7.67 GB Q2_0 on stock
+#   llama.cpp b11556+; vendor-only scores (SWE-bench Verified 75.6). Over the
+#   ~3 GB resident budget; watch only.
+#   Dory2.0-4B: llama.cpp PR #32766 still open (12-29). PR comments report stock
+#   Q4_K_M loses quality at 2+ loops, so wait for loop-aware quants. Community
+#   Omni (vision+audio) GGUFs appeared 12-29, need a patched fork.
+#   Web: no open-weight release dated 12-29/30 found; no new free provider found.
+#   Rankings (LMArena / Artificial Analysis) not re-read: no cloud candidate.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   registry.ollama.ai/v2/library/bonsai-2/manifests/9b; ollama.com/library/
+#   bonsai-2/tags; huggingface.co/prism-ml/{Ternary-Bonsai-2-9B-GGUF,
+#   Ternary-Bonsai-2.5-27B-GGUF}; api.github.com/repos/ggml-org/llama.cpp/issues/
+#   32766/comments; huggingface.co/cloudnathan5/Dory2.0-4B-Omni-GGUF;
+#   forums.developer.nvidia.com/t/{385403,386636,371010} (search summary);
+#   api.github.com/repos/ollama/ollama/releases -- checked 2026-12-30.
 categories:
 
   reasoning:
