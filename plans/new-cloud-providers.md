@@ -339,3 +339,41 @@ Otros del mismo informe, sin verificar en sus páginas y sin integrar: Inferbase
 (5.000 pedidos/mes, $0,50/día, sin tarjeta), AnyAPI (100K tokens/día), Zro,
 Gonka Broker (pide móvil verificado), OpenTyphoon (Typhoon 2.5). Fuente:
 free-llm.com/guides/free-llm-apis-november-2026-what-changed (2026-11-04).
+
+## Agnes AI (Sapiens AI, Singapur) — VERIFICADO EN DOCS PRIMARIAS 2027-01-01, PROPUESTA PENDIENTE
+
+API compatible con OpenAI, base `https://apihub.agnes-ai.com/v1`.
+
+- **Verificado en vivo:** `GET /v1/models` sin key devuelve 401. No probé
+  inferencia porque requiere crear una cuenta y una key.
+- **Precio:** `agnes-3.0-flash` y `agnes-3.1-flash` figuran a $0 (entrada, caché y
+  salida) como "Angel User Trial Price". Es un precio de prueba sin fecha de fin
+  publicada. El de lista es $0,05/M de entrada y $0,15/M de salida para 3.0 Flash.
+  Los demás modelos de texto son pagos.
+- **Disponibilidad:** `agnes-3.1-flash` está en "limited rollout", sólo para
+  cuentas elegibles. Con la key hay que mirar primero `/v1/models`.
+- **Límites:** la documentación dice "Dynamic" para usuarios gratis, sin número.
+  freellm.net y free-llm.com hablan de unas 30 RPM y de registro sin tarjeta
+  (secundarias, sin confirmar en la fuente).
+- **Datos, el punto que decide:** la política de privacidad dice que en el nivel
+  gratis las interacciones "may be used to train and improve our AI models unless
+  you opt out where applicable". No comprobé si ese opt-out existe en la consola.
+- **Calidad:** los puntajes de 3.1 Flash son del propio proveedor (DeepSWE 1.1
+  73,45; Terminal-Bench 4.1 27,87). Sin puntaje independiente confirmado.
+- **Modelo de decisión:** `agnes-sys1-1.0` usa `POST /v1/systemone` con preguntas
+  `choice` y `noul`, como el formato Jev. Es **pago**: $0,03/M de entrada, salida
+  gratis. No reemplaza al modelo local.
+
+Recomendación: no meterlo en el cascade por defecto sin que José decida sobre los
+datos, porque el router atiende tráfico de sus agentes y de Pulpo. Pasos si lo
+quiere:
+
+1. Crear la cuenta y la key en platform.agnes-ai.com, buscar el opt-out de
+   entrenamiento y guardar `AGNES_API_KEY` en `.env`.
+2. Probar `/v1/models` y un chat con cada modelo a $0.
+3. Sumar un provider con el patrón de `groq_provider.py`, correr el benchmark y
+   ubicarlo según el resultado, nunca en slot 0 mientras el precio sea de prueba.
+
+Fuentes (2027-01-01): agnes-ai.com/en/docs/pricing, /tokenplan, /privacy-policy,
+/agnes-31-flash, /agnes-sys1-10; huggingface.co/Agnes-AI/Agnes-3.1-Flash;
+freellm.net/providers/agnes-ai; free-llm.com/provider/agnes-ai.

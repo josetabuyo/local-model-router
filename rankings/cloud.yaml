@@ -6625,6 +6625,60 @@
 #   webscraft.org/en/blog/ternary-bonsai-25-27b-na-macbook-m1-16-gb-miy-test-
 #   proti-qwen38-i-qwen35 (2026-12-08); api.github.com/repos/ggml-org/llama.cpp/
 #   pulls/32766; api.github.com/repos/ollama/ollama/releases -- checked 2026-12-31.
+# NOTE 2027-01-01: Daily audit -- NO ranking/cascade changes; NVIDIA NIM STILL
+#   REJECTS OUR API KEY (HTTP 403, day 4). Needs the user. New free provider
+#   documented as a proposal: Agnes AI (plans/new-cloud-providers.md).
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start.
+#   NIM: minimax-m3.1-flash 403 2/2 and decision-8b 403 1/1, same "Authorization
+#   failed" body. Other NIM models NOT probed (same key). No model dropped;
+#   health unknown, failing-day counts frozen.
+#   Router check (new prompt, cached=false): best:reasoning -> 200 from
+#   groq/openai/gpt-oss-120b in 1.2s, fallback_used=true. Slot-0 swap still NOT
+#   done here (core reorder = user's call).
+#   Gemini: 4-helium 200 in 2.2s (33s yesterday); 4-hydrogen 200 but 83s (82s
+#   yesterday); 3.5-flash 503 2/2; 3.1-flash-lite 0.8s, 3.5-flash-lite 1.6s.
+#   200 OK "391" first try: Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b ~0.5s;
+#   OR nemotron-3.5-super-vl:free 1.6s, nano-omni:free 1.5s.
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (25th day; drop/keep still with the user). Watch only, both answered today
+#   after 429s yesterday: z-ai/glm-5.3:free 200 in 2.8s (first try),
+#   intellect-4:free 429 then 200. One good day is not enough to add them.
+#   Router :9002/v1/systemone 200 in 7.8s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Catalogs (ids): NIM 33, Groq 11, Gemini 75 and OR :free 14 identical to 12-31.
+#   OR full 491 -> 489: -microsoft/phi-4, -mistralai/codestral-2508 (and :batch),
+#   +z-ai/glm-5.4:tee; none referenced here. Ollama: no release since v0.40.26;
+#   local daemon 0.40.13. kimi-k3.2-flash is in the Ollama library, :cloud tag only.
+#   NEW PROVIDER, Agnes AI (Sapiens AI, Singapore), not integrated, needs a new
+#   API key: OpenAI-compatible, agnes-3.0-flash and agnes-3.1-flash at $0 as an
+#   open-ended "Angel User Trial Price". Free-tier interactions may be used to
+#   train its models unless opted out. Its decision model agnes-sys1-1.0 serves
+#   POST /v1/systemone but is PAID ($0.03/M input). Not called: no key.
+#   Agnes 3.1 open weights (12-31): Flash ~42B/4.4B active + 20B n-gram table,
+#   127 GB BF16, Apache 2.0; Pro ~147B/8.3B active + 51B table, 396 GB. Neither
+#   fits locally. Flash scores are vendor-run (DeepSWE 1.1 73.45).
+#   LOCAL, Dory2.0: llama.cpp PR #32766 still open; on 12-31 a third party posted
+#   a rebase onto master (arthurthecreator/llama.cpp, dory2-looped-support).
+#   Also new: a LiteRT-LM 4-bit file with a built-in draft model, 2.37 GB, timed
+#   on phones only (not on a Mac) and slower in Spanish with drafting on.
+#   LOCAL, evaluated, not added: Ora 1.9bpw of Muse-Glimmer-1.5-30B (12-30),
+#   6.61 GB, vendor claims 97.3% accuracy retention, but ora-vllm is a CUDA
+#   plugin and the other build is ExLlamaV3, so not for this Mac. Its 2.5bpw GGUF
+#   is 8.88 GB, over our ~3 GB resident budget. River-1-Base (12-31): 2.66T base
+#   model, no fit, not a chat model.
+#   Web: no other open-weight release or new free provider found.
+#   Rankings: LMArena not re-read. Artificial Analysis opened only for
+#   agnes-3-0-flash, and its index value could not be read from the page.
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   agnes-ai.com/en/docs/{pricing,tokenplan,privacy-policy,agnes-31-flash,
+#   agnes-sys1-10}; huggingface.co/{Agnes-AI/Agnes-3.1-Flash,
+#   Agnes-AI/Agnes-3.1-Pro,riverai-org/River-1-Base,
+#   oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR,
+#   mlboydaisuke/Nemotron-Labs-Dory2.0-4B-DFlash2}; api.github.com/repos/ggml-org/
+#   llama.cpp/issues/32766/comments; api.github.com/repos/ollama/ollama/releases
+#   -- checked 2027-01-01.
 categories:
 
   reasoning:
