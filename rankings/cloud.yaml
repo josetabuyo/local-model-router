@@ -6679,6 +6679,55 @@
 #   mlboydaisuke/Nemotron-Labs-Dory2.0-4B-DFlash2}; api.github.com/repos/ggml-org/
 #   llama.cpp/issues/32766/comments; api.github.com/repos/ollama/ollama/releases
 #   -- checked 2027-01-01.
+# NOTE 2027-01-02: Daily audit -- NO ranking/cascade changes; NVIDIA NIM STILL
+#   REJECTS OUR API KEY (HTTP 403, day 5). Needs the user. New local candidate:
+#   Marlin-4B (not pulled, not benchmarked; user's call).
+#   Run on AC POWER (80%), probes in parallel under caffeinate -s -i, one retry
+#   for non-200. OpenRouter free_model_daily_requests 0/50 at start.
+#   NIM: minimax-m3.1-flash 403 2/2 and decision-8b 403 1/1, same "Authorization
+#   failed" body. Other NIM models NOT probed (same key). No model dropped;
+#   health unknown, failing-day counts frozen. Lead, not confirmed as our cause:
+#   freellm.net (verified 2027-01-01) says the free tier needs no card but
+#   requires phone (SMS) verification, and reports occasional 403 activation
+#   gates; forum threads say regenerating the key alone did not always fix it.
+#   Router check (new prompt, cached=false): best:reasoning -> 200 from
+#   groq/openai/gpt-oss-120b in 1.2s, fallback_used=true. Slot-0 swap still NOT
+#   done here (core reorder = user's call).
+#   Gemini: 4-helium 200 in 1.2s; 4-hydrogen FAILED (timeout 90s, then 503) after
+#   two slow days; 3.5-flash 503 2/2 (day 2); 3.1-flash-lite 1.4s,
+#   3.5-flash-lite 1.3s.
+#   200 OK "391" first try: Groq gpt-oss-120b, gpt-oss-20b, qwen3.8-27b <0.5s;
+#   OR nemotron-3.5-super-vl:free 1.3s, nano-omni:free 1.4s.
+#   429 2/2 (upstream, kept): gemma-4-31b-it:free and gemma-4-26b-a4b-it:free
+#   (26th day; drop/keep still with the user). Watch only: glm-5.3:free and
+#   intellect-4:free back to 429 2/2, so yesterday's 200s did not hold.
+#   Router :9002/v1/systemone 200 in 7.4s via ollama-chat/qwen3.5:4b (local).
+#   OR typesafe/jev-router still paid (-1 = variable pricing).
+#   Catalogs (ids): NIM 33, Groq 11, Gemini 75 and OR :free 14 identical to 01-01.
+#   OR full 489 -> 490: +river/river-1-base (paid, $0.50/M input; base model).
+#   Ollama: no release since v0.40.26; local daemon 0.40.13.
+#   LOCAL CANDIDATE, SimeronAI/Marlin-4B (2026-12-29, Apache 2.0): fine-tune of
+#   Qwen3.5-4B, the same base as our resident qwen3.5:4b, with short bounded
+#   reasoning. Q4_K_M 2.74 GB, IQ3_M 2.2 GB, so it fits the ~3 GB resident budget.
+#   Vendor-only scores: 6-exam mean 64.8 in ordinary decoding (66.0 needs its own
+#   k=8 decoding) vs 63.4 for stock Qwen3.5-4B; GPQA falls 54.0 -> 43.3 at Q4
+#   (30 problems). English-only card. Claims `ollama run hf.co/SimeronAI/Marlin-4B`
+#   works, but its GGUF needs llama.cpp build >= 13368; not checked whether Ollama
+#   0.40.13 includes it. Small gain on paper: needs our own benchmark first.
+#   LOCAL, Dory2.0: llama.cpp PR #32766 still open; 01-01 comment adds an
+#   experimental per-request loop count. Marlin's authors measured Dory2.0-4B at
+#   51.8 on the same 6 exams (a competitor's number).
+#   Evaluated, no fit: Arcee Neo-Flash-Base (426B) and Neo-Lite-Base (206B),
+#   2027-01-01, base models only; post-trained versions announced "soon" = watch.
+#   Web: no new free provider found.
+#   Rankings: LMArena and Artificial Analysis not re-read (no promotion at stake).
+#   Sources: own live probes against integrate.api.nvidia.com, api.groq.com,
+#   openrouter.ai, generativelanguage.googleapis.com, localhost:9002;
+#   huggingface.co/{SimeronAI/Marlin-4B,arcee-ai/Neo-Flash-Base,
+#   arcee-ai/Neo-Lite-Base}; freellm.net/providers/nvidia-nim;
+#   forums.developer.nvidia.com/t/385403; api.github.com/repos/ggml-org/llama.cpp/
+#   issues/32766/comments; api.github.com/repos/ollama/ollama/releases
+#   -- checked 2027-01-02.
 categories:
 
   reasoning:
